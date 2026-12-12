@@ -5,6 +5,34 @@
 
 ---
 
+## 效果展示
+
+### 主界面：一句话提问，指标卡 + 对话 + 图表
+
+![主界面](docs/images/01-home.png)
+
+### 数据查询：自动生成 SQL，出折线图，还给结论
+
+![GMV 趋势](docs/images/02-trend.png)
+
+### 占比类问题：自动选饼图
+
+![品类占比](docs/images/03-pie.png)
+
+### 点开 SQL：能看到模型真实生成的语句
+
+![SQL 抽屉](docs/images/04-sql.png)
+
+### 知识问答：回答带出处，可溯源
+
+![RAG 出处](docs/images/05-rag.png)
+
+### Dify 工作流：意图识别 → 4 分支 → 迭代
+
+![工作流](docs/images/06-workflow.png)
+
+---
+
 ## 它解决什么问题
 
 | 痛点 | 现状 | 本系统 |
