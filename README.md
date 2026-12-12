@@ -9,7 +9,7 @@
 
 | 痛点 | 现状 | 本系统 |
 |---|---|---|
-| 取数等排期 | 不会 SQL，找数据组要等 3 天 | 大白话提问，秒级出数 |
+| 取数等排期 | 不会 SQL，找数据组要等 3 天 | 自然语言提问，秒级出数 |
 | 口径不统一 | 财务/运营/技术三个 GMV | 口径写死一处，三处引用 |
 | 规则找不到 | 退款政策在 Word 里靠人传 | 知识库检索，答完带出处 |
 | 只给数字不解释 | BI 只给图，看不懂 | 自动解读 + 自动选图 |
@@ -63,23 +63,22 @@
 
 ```mermaid
 flowchart TB
-    subgraph U["用户入口"]
-        A["Dify 工作流 :8080<br/>意图识别 → 4 分支 → 迭代"]
-        B["数智通工作台 :8081<br/>Vue3 + ECharts"]
-    end
+    A["Dify 工作流 :8080<br/>意图识别 → 4 分支 → 迭代"]
+    B["数智通工作台 :8081<br/>Vue3 + ECharts"]
+    C["FastAPI 后端 :8000<br/>意图路由"]
+    D["NL2SQL 五步"]
+    E["RAG 检索"]
+    G["ai_trace 留痕"]
+    F[("MySQL 8 · mall<br/>15 表 + 2 视图")]
+    H[("Dify 知识库<br/>bge-m3 向量检索")]
 
-    A -->|"HTTP"| C
-    B -->|"/api 反向代理"| C
-
-    subgraph S["FastAPI 后端 :8000"]
-        C["意图路由<br/>data_query / rag / qa / clarify"]
-        C --> D["NL2SQL 五步"]
-        C --> E["RAG 检索"]
-        C --> G["ai_trace 留痕"]
-    end
-
-    D --> F[("MySQL 8 · mall<br/>15 表 + 2 视图")]
-    E --> H[("Dify 知识库<br/>bge-m3 向量检索")]
+    A -->|HTTP| C
+    B -->|/api 反代| C
+    C --> D
+    C --> E
+    C --> G
+    D --> F
+    E --> H
 ```
 
 ### 一条问句的完整链路
