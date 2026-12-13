@@ -29,7 +29,7 @@
 
           <div v-for="(m, i) in messages" :key="i" class="msg" :class="m.role">
             <div class="bubble" :class="{ wide: m.items && m.items.length }">
-              <!-- 批量：逐项内联渲染（每项自带图表 / SQL） -->
+              <!-- 批量：左边只放文字（问题 + 回答），图表去右边 -->
               <template v-if="m.items && m.items.length">
                 <div class="bubble-text" v-html="renderText(m.text)"></div>
                 <div v-for="(it, j) in m.items" :key="j" class="inline-item">
@@ -38,11 +38,10 @@
                     <span class="inline-q">{{ it.question }}</span>
                   </div>
                   <div class="inline-answer">{{ it.answer || it.error || '（无结果）' }}</div>
-                  <SpecChart v-if="plottable(it.chart)" :spec="it.chart" :height="240" />
-                  <details v-if="it.sql" class="inline-sql">
-                    <summary>查看 SQL</summary>
-                    <pre>{{ it.sql }}</pre>
-                  </details>
+                </div>
+                <div class="bubble-meta">
+                  <span class="tag">批量</span>
+                  <span>右侧看图</span>
                 </div>
               </template>
 
@@ -96,7 +95,44 @@
         </div>
 
         <div class="result-body">
-          <template v-if="current">
+          <!-- 批量：右面板只放图（问题作小标题），文字在左边聊天 -->
+          <template v-if="batchItems.length">
+            <div v-show="tab === 'chart'" class="pane batch-pane">
+              <div v-for="(it, i) in batchItems" :key="i" class="batch-block">
+                <div class="batch-title">
+                  <span class="inline-index">{{ i + 1 }}</span>
+                  <span>{{ it.question }}</span>
+                </div>
+                <SpecChart v-if="plottable(it.chart)" :spec="it.chart" :height="320" />
+                <div v-else class="batch-empty">此项没有图表（表格见「数据」）</div>
+              </div>
+            </div>
+
+            <div v-show="tab === 'table'" class="pane batch-pane">
+              <div v-for="(it, i) in batchItems" :key="i" class="batch-block">
+                <div class="batch-title">
+                  <span class="inline-index">{{ i + 1 }}</span>
+                  <span>{{ it.question }}</span>
+                </div>
+                <DataTable v-if="it.columns && it.columns.length" :columns="it.columns" :rows="it.rows" />
+                <div v-else class="batch-empty">此项没有数据表</div>
+              </div>
+            </div>
+
+            <div v-show="tab === 'sql'" class="pane batch-pane">
+              <div v-for="(it, i) in batchItems" :key="i" class="batch-block">
+                <div class="batch-title">
+                  <span class="inline-index">{{ i + 1 }}</span>
+                  <span>{{ it.question }}</span>
+                </div>
+                <SqlDrawer v-if="it.sql" :sql="it.sql" :attempts="0" trace-id="" />
+                <div v-else class="batch-empty">此项没有 SQL</div>
+              </div>
+            </div>
+          </template>
+
+          <!-- 单条 -->
+          <template v-else-if="current">
             <div v-show="tab === 'chart'" class="pane">
               <SpecChart v-if="isPlottable" :spec="current.chart" />
               <div v-else-if="current.chart && current.chart.type === 'table'" class="placeholder">
@@ -142,6 +178,7 @@ const input = ref('')
 const loading = ref(false)
 const messages = ref([])
 const current = ref(null)
+const batchItems = ref([])        // 批量结果：左边聊天放文字，右边面板放图
 const tab = ref('chart')
 const chatBody = ref(null)
 const meta = ref(null)
@@ -207,8 +244,10 @@ async function submit(preset) {
     if (looksBatch(q)) {
       const data = await askBatch(q)
       if (data.route === 'batch' && data.count > 1) {
-        // 批量结果直接内联到聊天气泡（每项自带图表）
+        // 左边聊天放文字，右边面板放图
         current.value = null
+        batchItems.value = data.items
+        tab.value = 'chart'
         messages.value.push({
           role: 'assistant',
           text: `已拆成 ${data.count} 项，分别查询：`,
@@ -219,6 +258,7 @@ async function submit(preset) {
         return
       }
       // 退化成单问
+      batchItems.value = []
       messages.value.push({ role: 'assistant', text: data.answer || '（无回答）', meta: data })
       current.value = data
       tab.value = plottable(data.chart) ? 'chart' : 'sql'
@@ -226,6 +266,7 @@ async function submit(preset) {
       return
     }
 
+    batchItems.value = []
     const data = await ask(q)
     messages.value.push({ role: 'assistant', text: data.answer || '（无回答）', meta: data })
     current.value = data
