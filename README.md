@@ -109,6 +109,63 @@ flowchart TB
     E --> H
 ```
 
+### 两个入口，一个后端
+
+| 入口 | 地址 | 走 Dify 工作流吗 | Dify 在里面干什么 |
+|---|---|---|---|
+| **数智通前端** | `:8081` | ❌ 不走 | 只提供**知识库检索 API** |
+| **Dify** | `:8080` | ✅ 走 | 工作流编排 + 知识库 |
+
+```mermaid
+flowchart LR
+    subgraph EA["入口 A：数智通前端 :8081"]
+        A1["点按钮 / 打字"] --> A2["nginx /api 反代"]
+    end
+
+    subgraph EB["入口 B：Dify :8080"]
+        B1["打字"] --> B2["工作流<br/>意图识别 → 4 分支"]
+    end
+
+    A2 --> C["后端 :8000<br/>/api/v1/ai/ask"]
+    B2 -->|HTTP 节点| C
+
+    C --> D["意图路由<br/>关键词规则，不调模型"]
+    D --> E["NL2SQL → MySQL"]
+    D --> F["RAG → Dify 知识库 API"]
+```
+
+**四个关键事实**：
+
+1. 前端**不连** Dify，只连后端
+2. 后端**连** Dify 知识库（`/v1/datasets/{id}/retrieve`），RAG 靠它
+3. Dify 工作流是**可选的第二入口**，方向是「工作流 → 后端」，不是反过来
+4. 两条路命中同一个接口，数据源相同（同一个 MySQL、同一个知识库）
+
+### 意图识别为什么不用模型
+
+后端的 `_route()` 是**关键词规则匹配**，不是 LLM 判断：
+
+```python
+def _route(question: str) -> str:
+    q = question.strip().lower()
+    if not q:                     return "clarify"
+    if any(w in q for w in SUSPICIOUS):  return "data_query"
+    if any(q.startswith(g) for g in GREETINGS): return "qa"
+    if len(q) < 3:                return "clarify"
+    if any(w in q for w in RAG_WORDS):   return "rag"
+    if any(w in q for w in DATA_WORDS):  return "data_query"
+    return "qa"
+```
+
+| 理由 | 说明 |
+|---|---|
+| 不依赖模型可用性 | 模型挂了，路由不能挂 |
+| 快 | 微秒级 vs 模型 1-3 秒 |
+| 免费 | 0 token |
+| 可预测 | 测试结果稳定 |
+
+代价是准确率不如 LLM。Dify 工作流里用 LLM 做意图识别，是另一条路的取舍——**两套方案并存，不是重复**。
+
 ### 一条问句的完整链路
 
 ```mermaid
