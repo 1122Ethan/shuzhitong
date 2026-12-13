@@ -28,18 +28,34 @@
           </div>
 
           <div v-for="(m, i) in messages" :key="i" class="msg" :class="m.role">
-            <div class="bubble">
-              <div class="bubble-text" v-html="renderText(m.text)"></div>
-              <div v-if="m.meta" class="bubble-meta">
-                <span class="tag">{{ routeLabel(m.meta.route) }}</span>
-                <span v-if="m.meta.latency_ms">{{ m.meta.latency_ms }} ms</span>
-                <span v-for="s in m.meta.sources || []" :key="s" class="tag source">{{ s }}</span>
-                <button
-                  v-if="m.meta.route !== 'batch'"
-                  class="link"
-                  @click="showResult(m.meta)"
-                >查看图表</button>
-              </div>
+            <div class="bubble" :class="{ wide: m.items && m.items.length }">
+              <!-- 批量：逐项内联渲染（每项自带图表 / SQL） -->
+              <template v-if="m.items && m.items.length">
+                <div class="bubble-text" v-html="renderText(m.text)"></div>
+                <div v-for="(it, j) in m.items" :key="j" class="inline-item">
+                  <div class="inline-head">
+                    <span class="inline-index">{{ j + 1 }}</span>
+                    <span class="inline-q">{{ it.question }}</span>
+                  </div>
+                  <div class="inline-answer">{{ it.answer || it.error || '（无结果）' }}</div>
+                  <SpecChart v-if="plottable(it.chart)" :spec="it.chart" :height="240" />
+                  <details v-if="it.sql" class="inline-sql">
+                    <summary>查看 SQL</summary>
+                    <pre>{{ it.sql }}</pre>
+                  </details>
+                </div>
+              </template>
+
+              <!-- 单条 -->
+              <template v-else>
+                <div class="bubble-text" v-html="renderText(m.text)"></div>
+                <div v-if="m.meta" class="bubble-meta">
+                  <span class="tag">{{ routeLabel(m.meta.route) }}</span>
+                  <span v-if="m.meta.latency_ms">{{ m.meta.latency_ms }} ms</span>
+                  <span v-for="s in m.meta.sources || []" :key="s" class="tag source">{{ s }}</span>
+                  <button class="link" @click="showResult(m.meta)">查看图表</button>
+                </div>
+              </template>
             </div>
           </div>
 
@@ -80,45 +96,7 @@
         </div>
 
         <div class="result-body">
-          <!-- 批量结果：每条子问题各自一张图 / 一份数据 / 一段 SQL -->
-          <template v-if="batchItems.length">
-            <div v-show="tab === 'chart'" class="pane batch-pane">
-              <div v-for="(it, i) in batchItems" :key="i" class="batch-card">
-                <div class="batch-head">
-                  <span class="batch-index">{{ i + 1 }}</span>
-                  <span class="batch-q">{{ it.question }}</span>
-                </div>
-                <p class="batch-answer">{{ it.answer || it.error || '（无结果）' }}</p>
-                <SpecChart v-if="plottable(it.chart)" :spec="it.chart" />
-                <div v-else class="batch-empty">此项没有图表</div>
-              </div>
-            </div>
-
-            <div v-show="tab === 'table'" class="pane batch-pane">
-              <div v-for="(it, i) in batchItems" :key="i" class="batch-card">
-                <div class="batch-head">
-                  <span class="batch-index">{{ i + 1 }}</span>
-                  <span class="batch-q">{{ it.question }}</span>
-                </div>
-                <DataTable v-if="it.columns && it.columns.length" :columns="it.columns" :rows="it.rows" />
-                <div v-else class="batch-empty">此项没有数据表</div>
-              </div>
-            </div>
-
-            <div v-show="tab === 'sql'" class="pane batch-pane">
-              <div v-for="(it, i) in batchItems" :key="i" class="batch-card">
-                <div class="batch-head">
-                  <span class="batch-index">{{ i + 1 }}</span>
-                  <span class="batch-q">{{ it.question }}</span>
-                </div>
-                <SqlDrawer v-if="it.sql" :sql="it.sql" :attempts="0" trace-id="" />
-                <div v-else class="batch-empty">此项没有 SQL（规则问答或闲聊）</div>
-              </div>
-            </div>
-          </template>
-
-          <!-- 单条结果 -->
-          <template v-else-if="current">
+          <template v-if="current">
             <div v-show="tab === 'chart'" class="pane">
               <SpecChart v-if="isPlottable" :spec="current.chart" />
               <div v-else-if="current.chart && current.chart.type === 'table'" class="placeholder">
@@ -164,7 +142,6 @@ const input = ref('')
 const loading = ref(false)
 const messages = ref([])
 const current = ref(null)
-const batchItems = ref([])        // 批量结果（每条子问题一份）
 const tab = ref('chart')
 const chatBody = ref(null)
 const meta = ref(null)
@@ -230,20 +207,18 @@ async function submit(preset) {
     if (looksBatch(q)) {
       const data = await askBatch(q)
       if (data.route === 'batch' && data.count > 1) {
-        batchItems.value = data.items
+        // 批量结果直接内联到聊天气泡（每项自带图表）
         current.value = null
-        tab.value = 'chart'
-        const lines = data.items.map((it, i) => `${i + 1}. ${it.question}`).join('\n')
         messages.value.push({
           role: 'assistant',
-          text: `已拆成 ${data.count} 个问题分别查询：\n${lines}\n\n右侧可逐项查看图表、数据和 SQL。`,
-          meta: { route: 'batch', latency_ms: data.latency_ms },
+          text: `已拆成 ${data.count} 项，分别查询：`,
+          items: data.items,
         })
         healthy.value = true
+        await scrollBottom()
         return
       }
       // 退化成单问
-      batchItems.value = []
       messages.value.push({ role: 'assistant', text: data.answer || '（无回答）', meta: data })
       current.value = data
       tab.value = plottable(data.chart) ? 'chart' : 'sql'
@@ -251,7 +226,6 @@ async function submit(preset) {
       return
     }
 
-    batchItems.value = []
     const data = await ask(q)
     messages.value.push({ role: 'assistant', text: data.answer || '（无回答）', meta: data })
     current.value = data

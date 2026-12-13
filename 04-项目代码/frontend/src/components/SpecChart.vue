@@ -1,5 +1,5 @@
 <template>
-  <div ref="el" class="chart"></div>
+  <div ref="el" class="chart" :style="{ height: height + 'px' }"></div>
 </template>
 
 <script setup>
@@ -28,6 +28,7 @@ echarts.use([
 
 const props = defineProps({
   spec: { type: Object, required: true },
+  height: { type: Number, default: 420 },
 })
 
 const el = ref(null)

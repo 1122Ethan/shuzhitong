@@ -43,7 +43,16 @@ def _brief_single(columns: list, row) -> str:
     parts = []
     for i, col in enumerate(columns):
         v = row[i] if i < len(row) else ""
-        parts.append(f"{col} {_fmt_num(v)}{_unit_of(col)}")
+        unit = _unit_of(col)
+        # 百分比列可能是小数（0.1552）也可能是百分数（15.52），统一成百分数
+        if unit == "%":
+            try:
+                f = float(v)
+                if 0 <= abs(f) <= 1:
+                    v = f * 100
+            except (TypeError, ValueError):
+                pass
+        parts.append(f"{col} {_fmt_num(v)}{unit}")
     return "，".join(parts) + "。"
 
 
