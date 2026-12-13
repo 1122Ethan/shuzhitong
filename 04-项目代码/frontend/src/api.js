@@ -24,6 +24,15 @@ export function ask(question) {
   return post('/api/v1/ai/ask', { question })
 }
 
+/**
+ * 批量问：一句多问会拆成多个子问题分别查询。
+ * 返回 {route, count, items:[{question, answer, sql, columns, rows, chart, sources}], latency_ms}
+ * 拆不出多句时后端会退化成单问，返回单条结构（route 不是 batch）。
+ */
+export function askBatch(question) {
+  return post('/api/v1/ai/batch', { question })
+}
+
 /** 顶部指标卡 */
 export function overview() {
   return get('/api/v1/analysis/overview')

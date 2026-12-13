@@ -228,3 +228,129 @@ def ask(body: AskIn):
 
     return _resp(route, answer, sql=result["sql"], columns=columns, rows=rows,
                  chart=chart, attempts=result["attempts"], latency=latency, trace_id=trace_id)
+
+
+# ============================================================ 批量问答
+# 一句多问 → 拆成子问题 → 逐个走上面的单问逻辑 → 返回数组（每项自带 chart）
+
+BATCH_SPLIT_RE = re.compile(r"[和、，,；;]|同时|还要|以及|再查|顺便|另外")
+
+BATCH_PREFIXES = (
+    "帮我", "查一下", "查下", "查一查", "查", "把", "看看", "看一下",
+    "统计一下", "统计", "分析一下", "分析", "都发我", "发我", "给我",
+)
+
+# 后缀（"…都发我 / …一起 / …都要"）也要去掉
+BATCH_SUFFIXES = (
+    "都发给我", "都发我", "都给我", "一起发我", "发给我", "发我", "给我",
+    "都列出来", "列出来", "一起", "都要", "全部", "都",
+)
+
+BATCH_ALIAS = {
+    "gmv趋势": "近三十天GMV趋势",
+    "gmv": "近三十天GMV趋势",
+    "品类占比": "各品类销售占比",
+    "销售占比": "各品类销售占比",
+    "退款率": "退款率是多少",
+    "退款比例": "退款率是多少",
+    "客单价": "客单价是多少",
+    "订单数": "最近30天订单数",
+    "订单量": "最近30天订单数",
+    "销量排行": "销量前10的商品",
+    "top10": "销量前10的商品",
+}
+
+# 批量问题的子问题上限（防止一次问 20 个把库打死）
+BATCH_MAX_ITEMS = 5
+
+
+def _strip_batch_prefix(text: str) -> str:
+    """去掉"帮我/查一下/把…"这类前缀，以及"…都发我/一起"这类后缀。"""
+    p = (text or "").strip()
+    changed = True
+    while changed:
+        changed = False
+        for pre in BATCH_PREFIXES:
+            if p.startswith(pre):
+                p = p[len(pre):].strip()
+                changed = True
+        for suf in BATCH_SUFFIXES:
+            if p.endswith(suf):
+                p = p[:-len(suf)].strip()
+                changed = True
+    return p.strip(" ？?。.：:，,")
+
+
+def _split_questions(text: str) -> list[str]:
+    """把一句批量请求拆成多个子问题；拆不出多句时返回单元素列表。"""
+    raw = (text or "").strip()
+    if not raw:
+        return []
+
+    out: list[str] = []
+    for part in BATCH_SPLIT_RE.split(raw):
+        p = _strip_batch_prefix(part)
+        if not p:
+            continue
+        low = p.lower()
+        for key, full in BATCH_ALIAS.items():
+            if low == key or (len(p) <= len(key) + 2 and key in low):
+                p = full
+                break
+        if p not in out:
+            out.append(p)
+    return out[:BATCH_MAX_ITEMS]
+
+
+def _looks_batch(question: str) -> bool:
+    """粗判是否批量请求：含并列连接词，且能拆出 >=2 个子问题。"""
+    if not question or not BATCH_SPLIT_RE.search(question):
+        return False
+    return len(_split_questions(question)) >= 2
+
+
+@router.post("/ai/batch")
+def ask_batch(body: AskIn):
+    """批量问答：一句多问 → 拆子问题 → 逐个查询 → 返回数组。
+
+    返回 data.items[i] 含 question/route/answer/sql/columns/rows/chart/sources，
+    前端可逐项渲染各自的图表。
+    """
+    t0 = time.time()
+    question = (body.question or "").strip()
+    subs = _split_questions(question)
+
+    # 拆不出多句（或只有一句）→ 退化成单问，契约保持一致
+    if len(subs) <= 1:
+        return ask(body)
+
+    items = []
+    for sub in subs:
+        try:
+            resp = ask(AskIn(question=sub, session_id=body.session_id))
+            data = (resp or {}).get("data") or {}
+            items.append({
+                "question": sub,
+                "route": data.get("route", ""),
+                "answer": data.get("answer", ""),
+                "sql": data.get("sql", ""),
+                "columns": data.get("columns") or [],
+                "rows": data.get("rows") or [],
+                "chart": data.get("chart") or dict(NONE_CHART),
+                "sources": data.get("sources") or [],
+                "latency_ms": data.get("latency_ms", 0),
+            })
+        except Exception as exc:  # noqa: BLE001 - 单条失败不影响其它条
+            items.append({"question": sub, "error": str(exc)[:200]})
+
+    latency = int((time.time() - t0) * 1000)
+    trace_id = f"batch-{uuid.uuid4().hex[:8]}"
+    _save_trace(trace_id, body.session_id, question, "batch", latency=latency)
+
+    return {"code": 0, "message": "ok", "data": {
+        "route": "batch",
+        "count": len(items),
+        "items": items,
+        "latency_ms": latency,
+        "trace_id": trace_id,
+    }}

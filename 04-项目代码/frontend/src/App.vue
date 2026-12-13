@@ -34,7 +34,11 @@
                 <span class="tag">{{ routeLabel(m.meta.route) }}</span>
                 <span v-if="m.meta.latency_ms">{{ m.meta.latency_ms }} ms</span>
                 <span v-for="s in m.meta.sources || []" :key="s" class="tag source">{{ s }}</span>
-                <button class="link" @click="showResult(m.meta)">查看图表</button>
+                <button
+                  v-if="m.meta.route !== 'batch'"
+                  class="link"
+                  @click="showResult(m.meta)"
+                >查看图表</button>
               </div>
             </div>
           </div>
@@ -76,7 +80,45 @@
         </div>
 
         <div class="result-body">
-          <template v-if="current">
+          <!-- 批量结果：每条子问题各自一张图 / 一份数据 / 一段 SQL -->
+          <template v-if="batchItems.length">
+            <div v-show="tab === 'chart'" class="pane batch-pane">
+              <div v-for="(it, i) in batchItems" :key="i" class="batch-card">
+                <div class="batch-head">
+                  <span class="batch-index">{{ i + 1 }}</span>
+                  <span class="batch-q">{{ it.question }}</span>
+                </div>
+                <p class="batch-answer">{{ it.answer || it.error || '（无结果）' }}</p>
+                <SpecChart v-if="plottable(it.chart)" :spec="it.chart" />
+                <div v-else class="batch-empty">此项没有图表</div>
+              </div>
+            </div>
+
+            <div v-show="tab === 'table'" class="pane batch-pane">
+              <div v-for="(it, i) in batchItems" :key="i" class="batch-card">
+                <div class="batch-head">
+                  <span class="batch-index">{{ i + 1 }}</span>
+                  <span class="batch-q">{{ it.question }}</span>
+                </div>
+                <DataTable v-if="it.columns && it.columns.length" :columns="it.columns" :rows="it.rows" />
+                <div v-else class="batch-empty">此项没有数据表</div>
+              </div>
+            </div>
+
+            <div v-show="tab === 'sql'" class="pane batch-pane">
+              <div v-for="(it, i) in batchItems" :key="i" class="batch-card">
+                <div class="batch-head">
+                  <span class="batch-index">{{ i + 1 }}</span>
+                  <span class="batch-q">{{ it.question }}</span>
+                </div>
+                <SqlDrawer v-if="it.sql" :sql="it.sql" :attempts="0" trace-id="" />
+                <div v-else class="batch-empty">此项没有 SQL（规则问答或闲聊）</div>
+              </div>
+            </div>
+          </template>
+
+          <!-- 单条结果 -->
+          <template v-else-if="current">
             <div v-show="tab === 'chart'" class="pane">
               <SpecChart v-if="isPlottable" :spec="current.chart" />
               <div v-else-if="current.chart && current.chart.type === 'table'" class="placeholder">
@@ -103,7 +145,7 @@
 
 <script setup>
 import { computed, nextTick, onMounted, ref } from 'vue'
-import { ask, overview } from './api'
+import { ask, askBatch, overview } from './api'
 import SpecChart from './components/SpecChart.vue'
 import DataTable from './components/DataTable.vue'
 import SqlDrawer from './components/SqlDrawer.vue'
@@ -122,22 +164,30 @@ const input = ref('')
 const loading = ref(false)
 const messages = ref([])
 const current = ref(null)
+const batchItems = ref([])        // 批量结果（每条子问题一份）
 const tab = ref('chart')
 const chatBody = ref(null)
 const meta = ref(null)
 const healthy = ref(false)
 
+// 批量特征词：命中就走 /ai/batch，由后端决定能不能真拆开
+const BATCH_HINTS = ['和', '、', '，', ',', '；', ';', '同时', '还要', '以及', '再查', '顺便', '都发', '都要']
+function looksBatch(q) {
+  return BATCH_HINTS.some((h) => q.includes(h))
+}
+
 // 只有 line/bar/pie 且有数据时才画图；table/none 交给表格或占位提示
-const isPlottable = computed(() => {
-  const c = current.value && current.value.chart
-  if (!c) return false
-  if (!['line', 'bar', 'pie'].includes(c.type)) return false
-  return (c.data && c.data.length > 0) || (c.series && c.series.length > 0)
-})
+function plottable(chart) {
+  if (!chart) return false
+  if (!['line', 'bar', 'pie'].includes(chart.type)) return false
+  return (chart.data && chart.data.length > 0) || (chart.series && chart.series.length > 0)
+}
+
+const isPlottable = computed(() => plottable(current.value && current.value.chart))
 
 function routeLabel(route) {
   return (
-    { data_query: '数据查询', qa: '问答', clarify: '需澄清', rag: '知识库' }[route] || route
+    { data_query: '数据查询', qa: '问答', clarify: '需澄清', rag: '知识库', batch: '批量' }[route] || route
   )
 }
 
@@ -176,6 +226,32 @@ async function submit(preset) {
   await scrollBottom()
 
   try {
+    // 像"批量问"的句子走 batch 接口；后端拆不出多句会自动退化成单问
+    if (looksBatch(q)) {
+      const data = await askBatch(q)
+      if (data.route === 'batch' && data.count > 1) {
+        batchItems.value = data.items
+        current.value = null
+        tab.value = 'chart'
+        const lines = data.items.map((it, i) => `${i + 1}. ${it.question}`).join('\n')
+        messages.value.push({
+          role: 'assistant',
+          text: `已拆成 ${data.count} 个问题分别查询：\n${lines}\n\n右侧可逐项查看图表、数据和 SQL。`,
+          meta: { route: 'batch', latency_ms: data.latency_ms },
+        })
+        healthy.value = true
+        return
+      }
+      // 退化成单问
+      batchItems.value = []
+      messages.value.push({ role: 'assistant', text: data.answer || '（无回答）', meta: data })
+      current.value = data
+      tab.value = plottable(data.chart) ? 'chart' : 'sql'
+      healthy.value = true
+      return
+    }
+
+    batchItems.value = []
     const data = await ask(q)
     messages.value.push({ role: 'assistant', text: data.answer || '（无回答）', meta: data })
     current.value = data

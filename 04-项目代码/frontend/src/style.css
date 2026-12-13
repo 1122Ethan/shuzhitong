@@ -256,3 +256,52 @@ body {
   color: #58a6ff;
   border: 1px solid #1f6feb55;
 }
+
+/* ---------- 批量结果 ---------- */
+.batch-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: auto;
+}
+.batch-card {
+  border: 1px solid #21262d;
+  border-left: 3px solid #1f6feb;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #0d1117;
+}
+.batch-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.batch-index {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  border-radius: 50%;
+  background: #1f6feb;
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+.batch-q {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e6edf3;
+}
+.batch-answer {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #c9d1d9;
+  white-space: pre-wrap;
+}
+.batch-empty {
+  font-size: 12px;
+  color: #8b949e;
+  padding: 8px 0;
+}
