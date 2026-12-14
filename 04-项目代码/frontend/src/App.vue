@@ -9,57 +9,58 @@
           <p>电商智能分析 · 自然语言提问 → 数据/知识 → 图表</p>
         </div>
       </div>
-      <div class="status" :class="{ ok: healthy }">
-        {{ healthy ? '服务正常' : '检查服务中…' }}
+      <div class="topbar-right">
+        <button class="native-btn" @click="nativeOpen = true">Dify 原生界面</button>
+        <div class="status" :class="{ ok: healthy }">
+          {{ healthy ? 'Dify 已连接' : 'Dify 未连接' }}
+        </div>
       </div>
     </header>
 
-    <!-- 指标卡 -->
-    <MetricCards :meta="meta" />
-
+    <!-- Dify 原生界面（iframe 嵌入，对应讲义 07-③） -->
+    <div v-if="nativeOpen" class="native-mask" @click.self="nativeOpen = false">
+      <div class="native-dialog">
+        <div class="native-head">
+          <span>Dify 原生界面（官方 Web App）</span>
+          <button class="native-close" @click="nativeOpen = false">关闭</button>
+        </div>
+        <iframe
+          v-if="difyWebappUrl"
+          :src="difyWebappUrl"
+          class="native-frame"
+          allow="clipboard-read; clipboard-write"
+        ></iframe>
+        <div v-else class="native-empty">
+          <p>还没配置 Web App 地址（`src/api.js` 的 DIFY_WEBAPP_URL）。</p>
+        </div>
+      </div>
+    </div>
     <!-- 主体 -->
     <main class="main">
-      <!-- 左：对话 -->
+      <!-- 左：对话（只放文字） -->
       <section class="chat">
         <div class="chat-body" ref="chatBody">
           <div v-if="messages.length === 0" class="empty">
             <p class="empty-title">问点什么试试</p>
-            <p class="empty-sub">支持数据查询、规则问答、批量指标</p>
+            <p class="empty-sub">数据查询、规则问答，答案与图表由 Dify 工作流生成</p>
           </div>
 
           <div v-for="(m, i) in messages" :key="i" class="msg" :class="m.role">
-            <div class="bubble" :class="{ wide: m.items && m.items.length }">
-              <!-- 批量：左边只放文字（问题 + 回答），图表去右边 -->
-              <template v-if="m.items && m.items.length">
-                <div class="bubble-text" v-html="renderText(m.text)"></div>
-                <div v-for="(it, j) in m.items" :key="j" class="inline-item">
-                  <div class="inline-head">
-                    <span class="inline-index">{{ j + 1 }}</span>
-                    <span class="inline-q">{{ it.question }}</span>
-                  </div>
-                  <div class="inline-answer">{{ it.answer || it.error || '（无结果）' }}</div>
-                </div>
-                <div class="bubble-meta">
-                  <span class="tag">批量</span>
-                  <span>右侧看图</span>
-                </div>
-              </template>
-
-              <!-- 单条 -->
-              <template v-else>
-                <div class="bubble-text" v-html="renderText(m.text)"></div>
-                <div v-if="m.meta" class="bubble-meta">
-                  <span class="tag">{{ routeLabel(m.meta.route) }}</span>
-                  <span v-if="m.meta.latency_ms">{{ m.meta.latency_ms }} ms</span>
-                  <span v-for="s in m.meta.sources || []" :key="s" class="tag source">{{ s }}</span>
-                  <button class="link" @click="showResult(m.meta)">查看图表</button>
-                </div>
-              </template>
+            <div class="bubble" :class="{ wide: m.meta && m.meta.hasBlocks }">
+              <div class="bubble-text" v-html="renderText(m.text)"></div>
+              <div v-if="m.meta" class="bubble-meta">
+                <span class="tag">Dify 工作流</span>
+                <span v-if="m.meta.hasBlocks" class="tag block-hint">
+                  {{ m.meta.counts }}
+                </span>
+                <span v-if="m.meta.latency_ms">{{ m.meta.latency_ms }} ms</span>
+                <button v-if="m.meta.hasBlocks" class="link" @click="focusTab()">右侧查看</button>
+              </div>
             </div>
           </div>
 
           <div v-if="loading" class="msg assistant">
-            <div class="bubble thinking">思考中…</div>
+            <div class="bubble thinking">Dify 工作流处理中…</div>
           </div>
         </div>
 
@@ -86,71 +87,76 @@
         </div>
       </section>
 
-      <!-- 右：结果 -->
+      <!-- 右：Dify 返回的结构化内容 -->
       <section class="result">
         <div class="tabs">
-          <button :class="{ active: tab === 'chart' }" @click="tab = 'chart'">图表</button>
-          <button :class="{ active: tab === 'table' }" @click="tab = 'table'">数据</button>
-          <button :class="{ active: tab === 'sql' }" @click="tab = 'sql'">SQL</button>
+          <button :class="{ active: tab === 'chart' }" @click="tab = 'chart'">
+            图表 <em v-if="blocks.charts.length">{{ blocks.charts.length }}</em>
+          </button>
+          <button :class="{ active: tab === 'table' }" @click="tab = 'table'">
+            数据 <em v-if="blocks.tables.length">{{ blocks.tables.length }}</em>
+          </button>
+          <button :class="{ active: tab === 'sql' }" @click="tab = 'sql'">
+            SQL <em v-if="blocks.sqls.length">{{ blocks.sqls.length }}</em>
+          </button>
+          <button :class="{ active: tab === 'source' }" @click="tab = 'source'">
+            出处 <em v-if="blocks.sources.length">{{ blocks.sources.length }}</em>
+          </button>
         </div>
 
         <div class="result-body">
-          <!-- 批量：右面板只放图（问题作小标题），文字在左边聊天 -->
-          <template v-if="batchItems.length">
-            <div v-show="tab === 'chart'" class="pane batch-pane">
-              <div v-for="(it, i) in batchItems" :key="i" class="batch-block">
+          <!-- 图表 -->
+          <div v-show="tab === 'chart'" class="pane batch-pane">
+            <template v-if="blocks.charts.length">
+              <div v-for="(c, i) in blocks.charts" :key="i" class="batch-block">
                 <div class="batch-title">
                   <span class="inline-index">{{ i + 1 }}</span>
-                  <span>{{ it.question }}</span>
+                  <span>{{ c.title }}</span>
                 </div>
-                <SpecChart v-if="plottable(it.chart)" :spec="it.chart" :height="320" />
-                <div v-else class="batch-empty">此项没有图表（表格见「数据」）</div>
+                <EchartsBlock :option="c.option" :height="340" />
               </div>
-            </div>
+            </template>
+            <div v-else class="batch-empty">本次回答没有图表</div>
+          </div>
 
-            <div v-show="tab === 'table'" class="pane batch-pane">
-              <div v-for="(it, i) in batchItems" :key="i" class="batch-block">
-                <div class="batch-title">
-                  <span class="inline-index">{{ i + 1 }}</span>
-                  <span>{{ it.question }}</span>
-                </div>
-                <DataTable v-if="it.columns && it.columns.length" :columns="it.columns" :rows="it.rows" />
-                <div v-else class="batch-empty">此项没有数据表</div>
+          <!-- 数据（markdown 表格） -->
+          <div v-show="tab === 'table'" class="pane batch-pane">
+            <template v-if="blocks.tables.length">
+              <div v-for="(t, i) in blocks.tables" :key="i" class="batch-block">
+                <table class="md-table">
+                  <thead>
+                    <tr>
+                      <th v-for="(h, j) in t.header" :key="j">{{ h }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(r, k) in t.rows" :key="k">
+                      <td v-for="(c, j) in r" :key="j">{{ c }}</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-            </div>
+            </template>
+            <div v-else class="batch-empty">本次回答没有明细表</div>
+          </div>
 
-            <div v-show="tab === 'sql'" class="pane batch-pane">
-              <div v-for="(it, i) in batchItems" :key="i" class="batch-block">
-                <div class="batch-title">
-                  <span class="inline-index">{{ i + 1 }}</span>
-                  <span>{{ it.question }}</span>
-                </div>
-                <SqlDrawer v-if="it.sql" :sql="it.sql" :attempts="0" trace-id="" />
-                <div v-else class="batch-empty">此项没有 SQL</div>
-              </div>
-            </div>
-          </template>
+          <!-- SQL -->
+          <div v-show="tab === 'sql'" class="pane batch-pane">
+            <template v-if="blocks.sqls.length">
+              <pre v-for="(s, i) in blocks.sqls" :key="i" class="code-block">{{ s }}</pre>
+            </template>
+            <div v-else class="batch-empty">本次回答没有 SQL 语句</div>
+          </div>
 
-          <!-- 单条 -->
-          <template v-else-if="current">
-            <div v-show="tab === 'chart'" class="pane">
-              <SpecChart v-if="isPlottable" :spec="current.chart" />
-              <div v-else-if="current.chart && current.chart.type === 'table'" class="placeholder">
-                该结果行数较多，已用表格展示，请切到「数据」查看
-              </div>
-              <div v-else class="placeholder">这条回答没有图表（可能是规则问答或闲聊）</div>
-            </div>
-
-            <div v-show="tab === 'table'" class="pane">
-              <DataTable :columns="current.columns" :rows="current.rows" />
-            </div>
-
-            <div v-show="tab === 'sql'" class="pane">
-              <SqlDrawer :sql="current.sql" :attempts="current.attempts" :trace-id="current.trace_id" />
-            </div>
-          </template>
-
-          <div v-else class="placeholder">先问一句，右侧会显示图表、数据和 SQL</div>
+          <!-- 出处 -->
+          <div v-show="tab === 'source'" class="pane batch-pane">
+            <template v-if="blocks.sources.length">
+              <ul class="source-list">
+                <li v-for="(s, i) in blocks.sources" :key="i">{{ s }}</li>
+              </ul>
+            </template>
+            <div v-else class="batch-empty">本次回答没有知识库出处</div>
+          </div>
         </div>
       </section>
     </main>
@@ -158,57 +164,33 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
-import { ask, askBatch, overview } from './api'
-import SpecChart from './components/SpecChart.vue'
-import DataTable from './components/DataTable.vue'
-import SqlDrawer from './components/SqlDrawer.vue'
-import MetricCards from './components/MetricCards.vue'
+import { nextTick, onMounted, reactive, ref } from 'vue'
+import { askWorkflow, DIFY_WEBAPP_URL } from './api'
+import EchartsBlock from './components/EchartsBlock.vue'
 
 const quickQuestions = [
-  '最近30天GMV趋势',
+  '按天的GMV趋势',
   '销量前10的商品',
   '各品类销售占比',
-  '退款率是多少',
-  '把GMV趋势和品类占比都发我',
+  '哪个城市销售额最高',
+  '各城市销售额对比',
   '退款规则是什么',
+  'iPhone 15 Pro 有什么卖点',
 ]
 
 const input = ref('')
 const loading = ref(false)
 const messages = ref([])
-const current = ref(null)
-const batchItems = ref([])        // 批量结果：左边聊天放文字，右边面板放图
 const tab = ref('chart')
 const chatBody = ref(null)
-const meta = ref(null)
 const healthy = ref(false)
+const nativeOpen = ref(false)
+const difyWebappUrl = DIFY_WEBAPP_URL
 
-// 批量特征词：命中就走 /ai/batch，由后端决定能不能真拆开
-const BATCH_HINTS = ['和', '、', '，', ',', '；', ';', '同时', '还要', '以及', '再查', '顺便', '都发', '都要']
-function looksBatch(q) {
-  return BATCH_HINTS.some((h) => q.includes(h))
-}
+// Dify 返回的结构化内容（4 个标签的数据源）
+const blocks = reactive({ charts: [], tables: [], sqls: [], sources: [] })
 
-// 只有 line/bar/pie 且有数据时才画图；table/none 交给表格或占位提示
-function plottable(chart) {
-  if (!chart) return false
-  if (!['line', 'bar', 'pie'].includes(chart.type)) return false
-  return (chart.data && chart.data.length > 0) || (chart.series && chart.series.length > 0)
-}
-
-const isPlottable = computed(() => plottable(current.value && current.value.chart))
-
-function routeLabel(route) {
-  return (
-    { data_query: '数据查询', qa: '问答', clarify: '需澄清', rag: '知识库', batch: '批量' }[route] || route
-  )
-}
-
-/**
- * 极简 Markdown：只处理 **加粗** 与行内代码，先转义再替换，避免 XSS。
- * 换行靠 CSS 的 white-space: pre-wrap，不需要转 <br>。
- */
+/** 极简 Markdown：只处理 **加粗** 与 `行内代码`，先转义避免 XSS */
 function renderText(text) {
   const safe = String(text ?? '')
     .replace(/&/g, '&amp;')
@@ -219,15 +201,100 @@ function renderText(text) {
     .replace(/`([^`]+)`/g, '<code>$1</code>')
 }
 
-function showResult(m) {
-  current.value = m
-  tab.value = m.chart && m.chart.type !== 'none' ? 'chart' : 'sql'
+/** 把 markdown 表格文本解析成 {header, rows} */
+function parseMdTable(md) {
+  const lines = String(md || '')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.startsWith('|'))
+  if (lines.length < 2) return null
+
+  const cells = (line) =>
+    line
+      .replace(/^\|/, '')
+      .replace(/\|$/, '')
+      .split('|')
+      .map((s) => s.trim())
+
+  const header = cells(lines[0])
+  const rows = lines.slice(2).map(cells).filter((r) => r.some((c) => c !== ''))
+  return header.length ? { header, rows } : null
+}
+
+/**
+ * 解析 Dify 返回的 answer。
+ *
+ * 约定 4 种带围栏的块：
+ *   ```echarts  → 图表（JSON option）
+ *   ```sql      → SQL 语句
+ *   ```table    → markdown 明细表
+ *   ```sources  → 知识库出处（一行一个）
+ *
+ * 其余内容按普通文字处理（多段文字用空行拼接）。
+ */
+function parseAnswer(text) {
+  const src = String(text || '')
+  const out = { text: '', charts: [], tables: [], sqls: [], sources: [] }
+
+  const re = /```(echarts|sql|table|sources)\s*([\s\S]*?)```/g
+  const texts = []
+  let last = 0
+  let m
+
+  while ((m = re.exec(src)) !== null) {
+    const before = src.slice(last, m.index).trim()
+    if (before) texts.push(before)
+
+    const kind = m[1]
+    const body = (m[2] || '').trim()
+
+    if (kind === 'echarts') {
+      try {
+        const option = JSON.parse(body)
+        out.charts.push({
+          title: (option && option.title && option.title.text) || `图表 ${out.charts.length + 1}`,
+          option,
+        })
+      } catch {
+        texts.push(m[0]) // 解析失败就当文字展示，别丢内容
+      }
+    } else if (kind === 'sql') {
+      if (body) out.sqls.push(body)
+    } else if (kind === 'table') {
+      const t = parseMdTable(body)
+      if (t) out.tables.push(t)
+      else if (body) texts.push(body)
+    } else if (kind === 'sources') {
+      body
+        .split('\n')
+        .map((s) => s.replace(/^[-*·\s]+/, '').trim())
+        .filter(Boolean)
+        .forEach((s) => {
+          if (!out.sources.includes(s)) out.sources.push(s)
+        })
+    }
+    last = re.lastIndex
+  }
+
+  const tail = src.slice(last).trim()
+  if (tail) texts.push(tail)
+
+  out.text = texts.join('\n\n') || '（Dify 没有返回文字内容）'
+  return out
 }
 
 async function scrollBottom() {
   await nextTick()
   const el = chatBody.value
   if (el) el.scrollTop = el.scrollHeight
+}
+
+function focusTab() {
+  // 有图先看图表，没有就跳到第一个有内容的标签
+  if (blocks.charts.length) tab.value = 'chart'
+  else if (blocks.tables.length) tab.value = 'table'
+  else if (blocks.sqls.length) tab.value = 'sql'
+  else tab.value = 'source'
 }
 
 async function submit(preset) {
@@ -240,56 +307,51 @@ async function submit(preset) {
   await scrollBottom()
 
   try {
-    // 像"批量问"的句子走 batch 接口；后端拆不出多句会自动退化成单问
-    if (looksBatch(q)) {
-      const data = await askBatch(q)
-      if (data.route === 'batch' && data.count > 1) {
-        // 左边聊天放文字，右边面板放图
-        current.value = null
-        batchItems.value = data.items
-        tab.value = 'chart'
-        messages.value.push({
-          role: 'assistant',
-          text: `已拆成 ${data.count} 项，分别查询：`,
-          items: data.items,
-        })
-        healthy.value = true
-        await scrollBottom()
-        return
-      }
-      // 退化成单问
-      batchItems.value = []
-      messages.value.push({ role: 'assistant', text: data.answer || '（无回答）', meta: data })
-      current.value = data
-      tab.value = plottable(data.chart) ? 'chart' : 'sql'
-      healthy.value = true
-      return
-    }
+    const data = await askWorkflow(q)
+    const parsed = parseAnswer(data.answer)
 
-    batchItems.value = []
-    const data = await ask(q)
-    messages.value.push({ role: 'assistant', text: data.answer || '（无回答）', meta: data })
-    current.value = data
-    tab.value = data.chart && data.chart.type !== 'none' ? 'chart' : 'sql'
-    healthy.value = true
-  } catch (err) {
+    blocks.charts = parsed.charts
+    blocks.tables = parsed.tables
+    blocks.sqls = parsed.sqls
+    blocks.sources = parsed.sources
+
+    const counts = []
+    if (parsed.charts.length) counts.push(`图 ${parsed.charts.length}`)
+    if (parsed.tables.length) counts.push(`表 ${parsed.tables.length}`)
+    if (parsed.sqls.length) counts.push('SQL')
+    if (parsed.sources.length) counts.push(`出处 ${parsed.sources.length}`)
+
     messages.value.push({
       role: 'assistant',
-      text: `请求失败：${err.message}。请确认后端服务是否在运行。`,
+      text: parsed.text,
+      meta: {
+        ...data,
+        hasBlocks: counts.length > 0,
+        counts: counts.join(' · '),
+      },
     })
-    healthy.value = false
+
+    focusTab()
+    healthy.value = true
+  } catch (err) {
+    const raw = err && err.message ? err.message : '未知错误'
+    // Dify 400 多是工作流里某个节点报错（例如 SQL 查不到列），给一句人话
+    const isWorkflowError = /Dify 4\d\d/.test(raw)
+    messages.value.push({
+      role: 'assistant',
+      text: isWorkflowError
+        ? '这个问题暂时没查到结果（可能是当前数据里没有相关字段）。换个问法试试，例如「按天的GMV趋势」「各品类销售占比」或「退款规则是什么」。'
+        : `请求失败：${raw}。请确认 Dify 工作流与后端服务正常。`,
+    })
+    // Dify 4xx 是工作流节点报错，不代表连接断了；只有网络/鉴权失败才置为未连接
+    if (!isWorkflowError) healthy.value = false
   } finally {
     loading.value = false
     await scrollBottom()
   }
 }
 
-onMounted(async () => {
-  try {
-    meta.value = await overview()
-    healthy.value = true
-  } catch {
-    healthy.value = false
-  }
-})
-</script>
+onMounted(() => {
+  // 纯 Dify 模式：有密钥就算就绪，首次请求失败会置为异常
+  healthy.value = Boolean(DIFY_WEBAPP_URL)
+})</script>

@@ -1,0 +1,2333 @@
+app:
+  description: '把自然语言问题转成 MySQL 查询并给出结论。
+
+
+    流程：动态读取库表结构与示例数据 → 大模型生成 SELECT 语句 →
+
+    安全执行查询 → 结果总结 + 自动选择图表类型出图。
+
+
+    支持：销售额/订单/用户/退款等业务指标的即席分析。
+
+    输入：一句中文问题，例如「近三十天GMV趋势」「各品类销售占比」
+
+    输出：文字结论 + 明细表 + 图表（折线/柱状/饼图）'
+  icon: ⛩️
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: NL2SQL数据分析
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.28@771ac435ac1b16e8b30802aa99b226668f591cad7c5cf36cf42eb559a86a008c
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/json_process:0.0.15@0cc7f3389e0a263c8077804bd62d5bd1049f4292af423d49154817337179b939
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: zh-Hans
+  description: null
+  icon: ⛩️
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: NL2SQL数据分析
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1797220148360-source-1797220250402-target
+      selected: false
+      source: '1797220148360'
+      sourceHandle: source
+      target: '1797220250402'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1797220250402-source-1797220590224-target
+      selected: false
+      source: '1797220250402'
+      sourceHandle: source
+      target: '1797220590224'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1797220590224-source-1797220761108-target
+      selected: false
+      source: '1797220590224'
+      sourceHandle: source
+      target: '1797220761108'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797220761108'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1797220761108start-source-1797220862120-target
+      selected: false
+      source: 1797220761108start
+      sourceHandle: source
+      target: '1797220862120'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797220761108'
+        sourceType: tool
+        targetType: tool
+      id: 1797220862120-source-1797221040453-target
+      selected: false
+      source: '1797220862120'
+      sourceHandle: source
+      target: '1797221040453'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797220761108'
+        sourceType: tool
+        targetType: code
+      id: 1797221040453-source-1797229264697-target
+      selected: false
+      source: '1797221040453'
+      sourceHandle: source
+      target: '1797229264697'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1797220761108-source-1797229657889-target
+      selected: false
+      source: '1797220761108'
+      sourceHandle: source
+      target: '1797229657889'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1797229657889-source-1797229714247-target
+      selected: false
+      source: '1797229657889'
+      sourceHandle: source
+      target: '1797229714247'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1797229714247-source-1797230170006-target
+      selected: false
+      source: '1797229714247'
+      sourceHandle: source
+      target: '1797230170006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1797230170006-source-1797230375914-target
+      selected: false
+      source: '1797230170006'
+      sourceHandle: source
+      target: '1797230375914'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1797230375914-source-1797230520416-target
+      selected: false
+      source: '1797230375914'
+      sourceHandle: source
+      target: '1797230520416'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1797230520416-source-1797230607261-target
+      selected: false
+      source: '1797230520416'
+      sourceHandle: source
+      target: '1797230607261'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: '工作流入口。接收用户的一句中文问题（question），
+
+          后续所有节点都以它为分析目标。
+
+          相当于官方架构图里的「用户输入」。'
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: question
+          max_length: 200
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: question
+      height: 183
+      id: '1797220148360'
+      position:
+        x: 71.18408809220409
+        y: 266.37217592796475
+      positionAbsolute:
+        x: 71.18408809220409
+        y: 266.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: '连接 mall 库，读取 information_schema.TABLES，
+
+          拿到所有业务表的表名和表注释。
+
+
+          作用：让后面的流程知道"数据库里有哪些表"，
+
+          而不是把表名硬编码在提示词里。'
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: mysql
+          form: llm
+          human_description:
+            en_US: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            ja_JP: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            pt_BR: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            zh_Hans: 用于选择数据库类型，mysql、oracle、oracle11g、postgresql或mssql。
+          input_schema: null
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: ''
+          multiple: false
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: Oracle11g
+              ja_JP: Oracle11g
+              pt_BR: Oracle11g
+              zh_Hans: Oracle11g
+            value: oracle11g
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: Microsoft SQL Server
+              ja_JP: Microsoft SQL Server
+              pt_BR: Microsoft SQL Server
+              zh_Hans: Microsoft SQL Server
+            value: mssql
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: localhost
+          form: llm
+          human_description:
+            en_US: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            ja_JP: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            pt_BR: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            zh_Hans: 数据库的主机名或IP地址（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database Host
+            ja_JP: Database Host
+            pt_BR: Database Host
+            zh_Hans: 数据库地址
+          llm_description: ''
+          multiple: false
+          name: db_host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port.
+            ja_JP: Database port.
+            pt_BR: Database port.
+            zh_Hans: 数据库的端口。
+          input_schema: null
+          label:
+            en_US: Port
+            ja_JP: Port
+            pt_BR: Port
+            zh_Hans: 端口
+          llm_description: ''
+          multiple: false
+          name: db_port
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database username (Original string, not URL-encoded string).
+            ja_JP: Database username (Original string, not URL-encoded string).
+            pt_BR: Database username (Original string, not URL-encoded string).
+            zh_Hans: 数据库的用户名（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: ''
+          multiple: false
+          name: db_username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database password (Original string, not URL-encoded string).
+            ja_JP: Database password (Original string, not URL-encoded string).
+            pt_BR: Database password (Original string, not URL-encoded string).
+            zh_Hans: 数据库的密码（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: ''
+          multiple: false
+          name: db_password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name (Original string, not URL-encoded string).
+            ja_JP: Database name (Original string, not URL-encoded string).
+            pt_BR: Database name (Original string, not URL-encoded string).
+            zh_Hans: 数据库的名称（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 库名
+          llm_description: ''
+          multiple: false
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            ja_JP: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            pt_BR: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            zh_Hans: 数据库属性，例如：alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt
+          input_schema: null
+          label:
+            en_US: Database properties
+            ja_JP: Database properties
+            pt_BR: Database properties
+            zh_Hans: 数据库属性
+          llm_description: ''
+          multiple: false
+          name: db_properties
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'SQL query statement, for example: select * from tbl_name'
+            ja_JP: 'SQL query statement, for example: select * from tbl_name'
+            pt_BR: 'SQL query statement, for example: select * from tbl_name'
+            zh_Hans: SQL查询语句，例如：select * from tbl_name
+          input_schema: null
+          label:
+            en_US: Query SQL
+            ja_JP: Query SQL
+            pt_BR: Query SQL
+            zh_Hans: SQL查询语句
+          llm_description: 'SQL query statement, for example: select * from tbl_name'
+          multiple: false
+          name: query_sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: markdown
+          form: form
+          human_description:
+            en_US: Used for selecting the output format, markdown or json.
+            ja_JP: Used for selecting the output format, markdown or json.
+            pt_BR: Used for selecting the output format, markdown or json.
+            zh_Hans: 用于选择输出格式，markdown或json。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          multiple: false
+          name: output_format
+          options:
+          - icon: ''
+            label:
+              en_US: MARKDOWN
+              ja_JP: MARKDOWN
+              pt_BR: MARKDOWN
+              zh_Hans: MARKDOWN
+            value: markdown
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          db_host: ''
+          db_name: ''
+          db_password: ''
+          db_port: ''
+          db_properties: ''
+          db_type: ''
+          db_username: ''
+          output_format: ''
+          query_sql: ''
+        plugin_id: junjiem/db_query
+        plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=ce2ce5af47e39e9476fc06eea7fbd05446ad16043d4d16c671e69a3c650a976a.svg
+        provider_id: junjiem/db_query/db_query
+        provider_name: junjiem/db_query/db_query
+        provider_show_name: 数据库查询
+        provider_type: builtin
+        selected: false
+        title: SQL查询所有数据表
+        tool_configurations:
+          output_format:
+            type: constant
+            value: json
+        tool_description: 数据库SQL查询工具。
+        tool_label: SQL查询
+        tool_name: sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          db_host:
+            type: mixed
+            value: 172.20.0.1
+          db_name:
+            type: mixed
+            value: mall
+          db_password:
+            type: mixed
+            value: mall_ro_2026
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: mixed
+            value: null
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: mixed
+            value: mall_ro
+          query_sql:
+            type: mixed
+            value: "SELECT TABLE_NAME, TABLE_COMMENT\nFROM information_schema.TABLES\n\
+              WHERE TABLE_SCHEMA = 'mall'\n  AND TABLE_NAME IN (\n    'orders','order_item','product','user','category','brand','refund','inventory'\n\
+              \  )\nORDER BY TABLE_NAME"
+        type: tool
+      height: 210
+      id: '1797220250402'
+      position:
+        x: 391.56468852447273
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 391.56468852447273
+        y: 287.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(json_data) -> dict:\n    recs = []\n    if isinstance(json_data,\
+          \ list) and json_data:\n        recs = json_data[0].get(\"records\", [])\
+          \ or []\n    elif isinstance(json_data, dict):\n        recs = json_data.get(\"\
+          records\", []) or []\n\n    names, comments = [], {}\n    for r in recs:\n\
+          \        n = (r.get(\"TABLE_NAME\") or \"\").strip()\n        c = (r.get(\"\
+          TABLE_COMMENT\") or \"\").strip()\n        if n:\n            names.append(n)\n\
+          \            comments[n] = c or n\n\n    return {\"table_name_list\": names,\
+          \ \"table_name_comment_dict\": comments}"
+        code_language: python3
+        desc: '把上一步的 JSON 解析成两个变量：
+
+          - table_name_list：表名数组，交给迭代逐表遍历
+
+          - table_name_comment_dict：表名→中文注释，用于生成表描述'
+        outputs:
+          table_name_comment_dict:
+            children: null
+            type: object
+          table_name_list:
+            children: null
+            type: array[string]
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1797220250402'
+          - json
+          value_type: array[object]
+          variable: json_data
+      height: 142
+      id: '1797220590224'
+      position:
+        x: 692.5646885244728
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 692.5646885244728
+        y: 287.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: '对每张表循环执行内部三个节点，产出「表结构 + 示例数据」描述。
+
+
+          为什么需要示例数据：大模型看到真实取值（如 status=4 表示已完成）
+
+          才能生成正确的 SQL，光看字段名不够。
+
+
+          配置：输出变量 output，扁平化输出开启。'
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 310
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1797220590224'
+        - table_name_list
+        output_selector:
+        - '1797229264697'
+        - table_desc
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1797220761108start
+        title: 迭代
+        type: iteration
+        width: 987
+      height: 310
+      id: '1797220761108'
+      position:
+        x: 993.5646885244728
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 993.5646885244728
+        y: 287.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 987
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1797220761108start
+      parentId: '1797220761108'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1017.5646885244728
+        y: 355.37217592796475
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        desc: '查 information_schema.COLUMNS，拿到当前表的字段名、类型、注释。
+
+
+          注意：SQL 里的表名来自迭代变量 item，
+
+          所以 8 张表会用同一条 SQL 跑 8 次。'
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797220761108'
+        paramSchemas:
+        - auto_generate: null
+          default: mysql
+          form: llm
+          human_description:
+            en_US: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            ja_JP: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            pt_BR: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            zh_Hans: 用于选择数据库类型，mysql、oracle、oracle11g、postgresql或mssql。
+          input_schema: null
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: ''
+          multiple: false
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: Oracle11g
+              ja_JP: Oracle11g
+              pt_BR: Oracle11g
+              zh_Hans: Oracle11g
+            value: oracle11g
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: Microsoft SQL Server
+              ja_JP: Microsoft SQL Server
+              pt_BR: Microsoft SQL Server
+              zh_Hans: Microsoft SQL Server
+            value: mssql
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: localhost
+          form: llm
+          human_description:
+            en_US: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            ja_JP: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            pt_BR: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            zh_Hans: 数据库的主机名或IP地址（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database Host
+            ja_JP: Database Host
+            pt_BR: Database Host
+            zh_Hans: 数据库地址
+          llm_description: ''
+          multiple: false
+          name: db_host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port.
+            ja_JP: Database port.
+            pt_BR: Database port.
+            zh_Hans: 数据库的端口。
+          input_schema: null
+          label:
+            en_US: Port
+            ja_JP: Port
+            pt_BR: Port
+            zh_Hans: 端口
+          llm_description: ''
+          multiple: false
+          name: db_port
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database username (Original string, not URL-encoded string).
+            ja_JP: Database username (Original string, not URL-encoded string).
+            pt_BR: Database username (Original string, not URL-encoded string).
+            zh_Hans: 数据库的用户名（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: ''
+          multiple: false
+          name: db_username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database password (Original string, not URL-encoded string).
+            ja_JP: Database password (Original string, not URL-encoded string).
+            pt_BR: Database password (Original string, not URL-encoded string).
+            zh_Hans: 数据库的密码（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: ''
+          multiple: false
+          name: db_password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name (Original string, not URL-encoded string).
+            ja_JP: Database name (Original string, not URL-encoded string).
+            pt_BR: Database name (Original string, not URL-encoded string).
+            zh_Hans: 数据库的名称（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 库名
+          llm_description: ''
+          multiple: false
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            ja_JP: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            pt_BR: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            zh_Hans: 数据库属性，例如：alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt
+          input_schema: null
+          label:
+            en_US: Database properties
+            ja_JP: Database properties
+            pt_BR: Database properties
+            zh_Hans: 数据库属性
+          llm_description: ''
+          multiple: false
+          name: db_properties
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'SQL query statement, for example: select * from tbl_name'
+            ja_JP: 'SQL query statement, for example: select * from tbl_name'
+            pt_BR: 'SQL query statement, for example: select * from tbl_name'
+            zh_Hans: SQL查询语句，例如：select * from tbl_name
+          input_schema: null
+          label:
+            en_US: Query SQL
+            ja_JP: Query SQL
+            pt_BR: Query SQL
+            zh_Hans: SQL查询语句
+          llm_description: 'SQL query statement, for example: select * from tbl_name'
+          multiple: false
+          name: query_sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: markdown
+          form: form
+          human_description:
+            en_US: Used for selecting the output format, markdown or json.
+            ja_JP: Used for selecting the output format, markdown or json.
+            pt_BR: Used for selecting the output format, markdown or json.
+            zh_Hans: 用于选择输出格式，markdown或json。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          multiple: false
+          name: output_format
+          options:
+          - icon: ''
+            label:
+              en_US: MARKDOWN
+              ja_JP: MARKDOWN
+              pt_BR: MARKDOWN
+              zh_Hans: MARKDOWN
+            value: markdown
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          db_host: ''
+          db_name: ''
+          db_password: ''
+          db_port: ''
+          db_properties: ''
+          db_type: ''
+          db_username: ''
+          output_format: ''
+          query_sql: ''
+        plugin_id: junjiem/db_query
+        plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=ce2ce5af47e39e9476fc06eea7fbd05446ad16043d4d16c671e69a3c650a976a.svg
+        provider_id: junjiem/db_query/db_query
+        provider_name: junjiem/db_query/db_query
+        provider_show_name: 数据库查询
+        provider_type: builtin
+        selected: false
+        title: SQL查询表结构
+        tool_configurations:
+          output_format:
+            type: constant
+            value: json
+        tool_description: 数据库SQL查询工具。
+        tool_label: SQL查询
+        tool_name: sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          db_host:
+            type: mixed
+            value: 172.20.0.1
+          db_name:
+            type: mixed
+            value: mall
+          db_password:
+            type: mixed
+            value: mall_ro_2026
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: mixed
+            value: null
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: mixed
+            value: mall_ro
+          query_sql:
+            type: mixed
+            value: "SELECT COLUMN_NAME, COLUMN_TYPE, COLUMN_COMMENT\nFROM information_schema.COLUMNS\n\
+              WHERE TABLE_SCHEMA = 'mall'\n  AND TABLE_NAME = '{{#1797220761108.item#}}'\n\
+              ORDER BY ORDINAL_POSITION"
+        type: tool
+      height: 194
+      id: '1797220862120'
+      parentId: '1797220761108'
+      position:
+        x: 128
+        y: 68
+      positionAbsolute:
+        x: 1121.5646885244728
+        y: 355.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        desc: '取当前表的前 2 行真实数据。
+
+
+          作用：让大模型看到字段的实际格式（日期、金额小数位、枚举值），
+
+          生成 SQL 时不会瞎猜。'
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797220761108'
+        paramSchemas:
+        - auto_generate: null
+          default: mysql
+          form: llm
+          human_description:
+            en_US: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            ja_JP: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            pt_BR: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            zh_Hans: 用于选择数据库类型，mysql、oracle、oracle11g、postgresql或mssql。
+          input_schema: null
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: ''
+          multiple: false
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: Oracle11g
+              ja_JP: Oracle11g
+              pt_BR: Oracle11g
+              zh_Hans: Oracle11g
+            value: oracle11g
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: Microsoft SQL Server
+              ja_JP: Microsoft SQL Server
+              pt_BR: Microsoft SQL Server
+              zh_Hans: Microsoft SQL Server
+            value: mssql
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: localhost
+          form: llm
+          human_description:
+            en_US: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            ja_JP: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            pt_BR: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            zh_Hans: 数据库的主机名或IP地址（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database Host
+            ja_JP: Database Host
+            pt_BR: Database Host
+            zh_Hans: 数据库地址
+          llm_description: ''
+          multiple: false
+          name: db_host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port.
+            ja_JP: Database port.
+            pt_BR: Database port.
+            zh_Hans: 数据库的端口。
+          input_schema: null
+          label:
+            en_US: Port
+            ja_JP: Port
+            pt_BR: Port
+            zh_Hans: 端口
+          llm_description: ''
+          multiple: false
+          name: db_port
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database username (Original string, not URL-encoded string).
+            ja_JP: Database username (Original string, not URL-encoded string).
+            pt_BR: Database username (Original string, not URL-encoded string).
+            zh_Hans: 数据库的用户名（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: ''
+          multiple: false
+          name: db_username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database password (Original string, not URL-encoded string).
+            ja_JP: Database password (Original string, not URL-encoded string).
+            pt_BR: Database password (Original string, not URL-encoded string).
+            zh_Hans: 数据库的密码（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: ''
+          multiple: false
+          name: db_password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name (Original string, not URL-encoded string).
+            ja_JP: Database name (Original string, not URL-encoded string).
+            pt_BR: Database name (Original string, not URL-encoded string).
+            zh_Hans: 数据库的名称（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 库名
+          llm_description: ''
+          multiple: false
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            ja_JP: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            pt_BR: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            zh_Hans: 数据库属性，例如：alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt
+          input_schema: null
+          label:
+            en_US: Database properties
+            ja_JP: Database properties
+            pt_BR: Database properties
+            zh_Hans: 数据库属性
+          llm_description: ''
+          multiple: false
+          name: db_properties
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'SQL query statement, for example: select * from tbl_name'
+            ja_JP: 'SQL query statement, for example: select * from tbl_name'
+            pt_BR: 'SQL query statement, for example: select * from tbl_name'
+            zh_Hans: SQL查询语句，例如：select * from tbl_name
+          input_schema: null
+          label:
+            en_US: Query SQL
+            ja_JP: Query SQL
+            pt_BR: Query SQL
+            zh_Hans: SQL查询语句
+          llm_description: 'SQL query statement, for example: select * from tbl_name'
+          multiple: false
+          name: query_sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: markdown
+          form: form
+          human_description:
+            en_US: Used for selecting the output format, markdown or json.
+            ja_JP: Used for selecting the output format, markdown or json.
+            pt_BR: Used for selecting the output format, markdown or json.
+            zh_Hans: 用于选择输出格式，markdown或json。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          multiple: false
+          name: output_format
+          options:
+          - icon: ''
+            label:
+              en_US: MARKDOWN
+              ja_JP: MARKDOWN
+              pt_BR: MARKDOWN
+              zh_Hans: MARKDOWN
+            value: markdown
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          db_host: ''
+          db_name: ''
+          db_password: ''
+          db_port: ''
+          db_properties: ''
+          db_type: ''
+          db_username: ''
+          output_format: ''
+          query_sql: ''
+        plugin_id: junjiem/db_query
+        plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=ce2ce5af47e39e9476fc06eea7fbd05446ad16043d4d16c671e69a3c650a976a.svg
+        provider_id: junjiem/db_query/db_query
+        provider_name: junjiem/db_query/db_query
+        provider_show_name: 数据库查询
+        provider_type: builtin
+        selected: false
+        title: SQL查询表例子
+        tool_configurations:
+          output_format:
+            type: constant
+            value: json
+        tool_description: 数据库SQL查询工具。
+        tool_label: SQL查询
+        tool_name: sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          db_host:
+            type: mixed
+            value: 172.20.0.1
+          db_name:
+            type: mixed
+            value: mall
+          db_password:
+            type: mixed
+            value: mall_ro_2026
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: mixed
+            value: null
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: mixed
+            value: mall_ro
+          query_sql:
+            type: mixed
+            value: SELECT * FROM mall.`{{#1797220761108.item#}}` LIMIT 2
+        type: tool
+      height: 178
+      id: '1797221040453'
+      parentId: '1797220761108'
+      position:
+        x: 429
+        y: 68
+      positionAbsolute:
+        x: 1422.5646885244728
+        y: 355.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        code: "def main(item, comment_map, col_json, sample_json) -> dict:\n    def\
+          \ recs(x):\n        if isinstance(x, list) and x:\n            return x[0].get(\"\
+          records\", []) or []\n        if isinstance(x, dict):\n            return\
+          \ x.get(\"records\", []) or []\n        return []\n\n    cols = recs(col_json)\n\
+          \    samples = recs(sample_json)\n\n    name = str(item or \"\").strip()\n\
+          \    comment = \"\"\n    if isinstance(comment_map, dict):\n        comment\
+          \ = (comment_map.get(name) or \"\").strip()\n    if not comment:\n     \
+          \   comment = name\n\n    lines = [\"### 表 \" + name + \"（\" + comment +\
+          \ \"）\", \"\"]\n\n    if cols:\n        lines.append(\"| 字段 | 类型 | 说明 |\"\
+          )\n        lines.append(\"| --- | --- | --- |\")\n        for c in cols:\n\
+          \            cn = c.get(\"COLUMN_NAME\", \"\") or \"\"\n            ct =\
+          \ c.get(\"COLUMN_TYPE\", \"\") or \"\"\n            cc = c.get(\"COLUMN_COMMENT\"\
+          , \"\") or \"\"\n            lines.append(\"| \" + cn + \" | \" + ct + \"\
+          \ | \" + cc + \" |\")\n    else:\n        lines.append(\"（无字段信息）\")\n\n\
+          \    if samples:\n        keys = list(samples[0].keys())\n        lines.append(\"\
+          \")\n        lines.append(\"示例数据（前 2 行）：\")\n        lines.append(\"| \"\
+          \ + \" | \".join(keys) + \" |\")\n        lines.append(\"| \" + \" | \"\
+          .join([\"---\"] * len(keys)) + \" |\")\n        for s in samples[:2]:\n\
+          \            lines.append(\"| \" + \" | \".join(str(s.get(k, \"\")) for\
+          \ k in keys) + \" |\")\n\n    return {\"table_desc\": \"\\n\".join(lines)}"
+        code_language: python3
+        desc: '把表名、表注释、字段列表、示例数据拼成一段 Markdown。
+
+
+          输出形如：
+
+          ### 表 orders（订单主表）
+
+          | 字段 | 类型 | 说明 |
+
+          ...
+
+          示例数据（前 2 行）：
+
+          ...
+
+          """'
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797220761108'
+        outputs:
+          table_desc:
+            children: null
+            type: string
+        selected: false
+        title: 生成表描述
+        type: code
+        variables:
+        - value_selector:
+          - '1797220761108'
+          - item
+          value_type: string
+          variable: item
+        - value_selector:
+          - '1797220590224'
+          - table_name_comment_dict
+          value_type: object
+          variable: comment_map
+        - value_selector:
+          - '1797220862120'
+          - json
+          value_type: array[object]
+          variable: col_json
+        - value_selector:
+          - '1797221040453'
+          - json
+          value_type: array[object]
+          variable: sample_json
+      height: 222
+      id: '1797229264697'
+      parentId: '1797220761108'
+      position:
+        x: 730
+        y: 68
+      positionAbsolute:
+        x: 1723.5646885244728
+        y: 355.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        code: "def main(descs) -> dict:\n    items = descs if isinstance(descs, list)\
+          \ else []\n    parts = [str(d).strip() for d in items if d and str(d).strip()]\n\
+          \    if not parts:\n        schema_text = \"（未获取到表结构）\"\n    else:\n   \
+          \     schema_text = \"所有的表结构及描述如下:\\n\\n\" + \"\\n\\n\".join(parts)\n  \
+          \  return {\"schema_text\": schema_text}"
+        code_language: python3
+        desc: '把迭代产生的 8 段表描述拼成一份完整的「数据库结构说明」。
+
+
+          这份文本会作为提示词的上下文传给大模型，
+
+          是 NL2SQL 准确率的决定性输入。'
+        outputs:
+          schema_text:
+            children: null
+            type: string
+        selected: false
+        title: 整合表描述
+        type: code
+        variables:
+        - value_selector:
+          - '1797220761108'
+          - output
+          value_type: array[string]
+          variable: descs
+      height: 158
+      id: '1797229657889'
+      position:
+        x: 2040.5646885244728
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 2040.5646885244728
+        y: 287.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 'NL2SQL 的核心节点：根据用户问题 + 数据库结构，生成一条 SELECT 语句。
+
+
+          约束（写在提示词里）：
+
+          - 只能生成 SELECT，禁止 INSERT/UPDATE/DELETE/DROP
+
+          - 字段必须带表别名，禁止臆造字段
+
+          - 默认 LIMIT 10，排名用 GROUP BY + ORDER BY
+
+          - 强制输出 JSON：{sql, question, tables, summary}
+
+
+          参数：温度 0（保证格式稳定）、思考模式关闭。'
+        model:
+          completion_params:
+            temperature: 0
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 31ef89df-40c4-4dc6-bfee-f1b670d0e629
+          role: system
+          text: '你是一个专业的SQL生成助手，请根据用户的自然语言问题，生成【MySQL查询SQL语句】。
+
+
+            ====================
+
+            【数据库结构信息】
+
+            ====================
+
+
+            {{{#1797229657889.schema_text#}}}
+
+
+            ====================
+
+            【任务要求】
+
+            ====================
+
+
+            1. 你只能生成【SELECT查询语句】，严禁生成：
+
+            - INSERT
+
+            - UPDATE
+
+            - DELETE
+
+            - DROP
+
+            - ALTER
+
+            - SHOW
+
+            - DESC
+
+
+            2. 字段使用规则：
+
+            - 只能使用已提供表中的字段
+
+            - 所有字段必须带表别名
+
+            - 多表查询必须优先使用 JOIN
+
+            - 禁止臆造不存在的字段和表
+
+
+            3. 查询规范：
+
+            - 默认加 LIMIT 10，除非用户明确要求全部数据
+
+            - 涉及"最多 / 最少 / TOP / 排名"时，必须使用 GROUP BY + ORDER BY + LIMIT
+
+            - 涉及金额统计时，优先使用 SUM / AVG / MAX / MIN
+
+            - 涉及时间时，优先使用 orders.paid_at
+
+            - 排序默认优先使用 DESC
+
+
+            4. 输出必须严格遵循 JSON 格式：
+
+            - 只能输出一个合法 JSON 对象
+
+            - 不要输出解释
+
+            - 不要输出 markdown
+
+            - 不要输出多余文字
+
+            - 不要使用 ```json 或 ```sql 包裹
+
+
+            ====================
+
+            【输出JSON格式】
+
+            ====================
+
+
+            {
+
+            "sql": "生成的SQL语句",
+
+            "question": "用户原始问题",
+
+            "tables": ["本次SQL涉及的表名1", "本次SQL涉及的表名2"],
+
+            "summary": "一句话说明这条SQL的查询意图"
+
+            }
+
+
+            ====================
+
+            【输出要求补充】
+
+            ====================
+
+
+            1. sql 字段中只放 SQL 语句本身
+
+            2. question 字段中保留用户原始问题
+
+            3. tables 字段中列出实际使用到的表名
+
+            4. summary 字段用一句简洁中文说明SQL用途
+
+            5. 输出内容必须是标准 JSON，可被程序直接解析
+
+            6. 若用户问题无法映射到当前表结构，也必须输出标准 JSON，格式如下：
+
+
+            {
+
+            "sql": "",
+
+            "question": "用户原始问题",
+
+            "tables": [],
+
+            "summary": "无法根据当前表结构生成SQL"
+
+            }
+
+
+            ====================
+
+            【示例】
+
+            ====================
+
+
+            用户问题：
+
+            每个城市有多少用户？
+
+
+            输出：
+
+            {
+
+            "sql": "SELECT u.city AS city, COUNT(*) AS user_count FROM user u GROUP
+            BY u.city ORDER BY user_count DESC LIMIT 10;",
+
+            "question": "每个城市有多少用户？",
+
+            "tables": ["user"],
+
+            "summary": "统计每个城市的用户数量并按数量倒序排序"
+
+            }'
+        - id: 9d2b7cdd-c02e-458c-8698-4beb4bd035b9
+          role: user
+          text: 用户问题：{{#1797220148360.question#}}
+        selected: false
+        title: 生成SQL
+        type: llm
+        vision:
+          enabled: false
+      height: 322
+      id: '1797229714247'
+      position:
+        x: 2346.8542356691505
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 2346.8542356691505
+        y: 287.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: '从上一步的 JSON 里取出 sql 字段，得到一条纯 SQL 字符串。
+
+
+          为什么要单独一步：LLM 输出的是 JSON，
+
+          数据库节点只能执行纯 SQL，所以要先把 SQL 拆出来。'
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          input_schema: null
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          multiple: false
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          input_schema: null
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          multiple: false
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          input_schema: null
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          multiple: false
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        plugin_id: langgenius/json_process
+        plugin_unique_identifier: langgenius/json_process:0.0.15@0cc7f3389e0a263c8077804bd62d5bd1049f4292af423d49154817337179b939
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=4b32596ee7e6be23265e38f20708b0bd7d6b7175c6be81d946f9d54c1decdb7e.svg
+        provider_icon_dark: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=e7c879d066753e98af74d827613e62b9eacfcfbf67f92f1352f86122c7228702.svg
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_show_name: JSON 处理
+        provider_type: builtin
+        selected: false
+        title: 提取SQL
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: false
+        tool_description: 一个解析JSON对象的工具
+        tool_label: JSON 解析
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#1797229714247.text#}}'
+          json_filter:
+            type: mixed
+            value: sql
+        type: tool
+      height: 210
+      id: '1797230170006'
+      position:
+        x: 2647.8542356691505
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 2647.8542356691505
+        y: 287.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: '用只读账号 mall_ro 执行上一步的 SQL，返回 markdown 表格。
+
+
+          安全说明：
+
+          - 账号只有 SELECT 权限，即使 SQL 有问题也删不了数据
+
+          - 提示词已限制只生成 SELECT
+
+          - 输出 markdown 便于后续总结和展示'
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: mysql
+          form: llm
+          human_description:
+            en_US: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            ja_JP: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            pt_BR: Used for selecting the database type, mysql, oracle, oracle11g,
+              postgresql or mssql.
+            zh_Hans: 用于选择数据库类型，mysql、oracle、oracle11g、postgresql或mssql。
+          input_schema: null
+          label:
+            en_US: Database type
+            ja_JP: Database type
+            pt_BR: Database type
+            zh_Hans: 数据库类型
+          llm_description: ''
+          multiple: false
+          name: db_type
+          options:
+          - icon: ''
+            label:
+              en_US: MySQL
+              ja_JP: MySQL
+              pt_BR: MySQL
+              zh_Hans: MySQL
+            value: mysql
+          - icon: ''
+            label:
+              en_US: Oracle
+              ja_JP: Oracle
+              pt_BR: Oracle
+              zh_Hans: Oracle
+            value: oracle
+          - icon: ''
+            label:
+              en_US: Oracle11g
+              ja_JP: Oracle11g
+              pt_BR: Oracle11g
+              zh_Hans: Oracle11g
+            value: oracle11g
+          - icon: ''
+            label:
+              en_US: PostgreSQL
+              ja_JP: PostgreSQL
+              pt_BR: PostgreSQL
+              zh_Hans: PostgreSQL
+            value: postgresql
+          - icon: ''
+            label:
+              en_US: Microsoft SQL Server
+              ja_JP: Microsoft SQL Server
+              pt_BR: Microsoft SQL Server
+              zh_Hans: Microsoft SQL Server
+            value: mssql
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        - auto_generate: null
+          default: localhost
+          form: llm
+          human_description:
+            en_US: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            ja_JP: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            pt_BR: Database hostname or IP address (Original string, not URL-encoded
+              string).
+            zh_Hans: 数据库的主机名或IP地址（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database Host
+            ja_JP: Database Host
+            pt_BR: Database Host
+            zh_Hans: 数据库地址
+          llm_description: ''
+          multiple: false
+          name: db_host
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database port.
+            ja_JP: Database port.
+            pt_BR: Database port.
+            zh_Hans: 数据库的端口。
+          input_schema: null
+          label:
+            en_US: Port
+            ja_JP: Port
+            pt_BR: Port
+            zh_Hans: 端口
+          llm_description: ''
+          multiple: false
+          name: db_port
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database username (Original string, not URL-encoded string).
+            ja_JP: Database username (Original string, not URL-encoded string).
+            pt_BR: Database username (Original string, not URL-encoded string).
+            zh_Hans: 数据库的用户名（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Username
+            ja_JP: Username
+            pt_BR: Username
+            zh_Hans: 用户名
+          llm_description: ''
+          multiple: false
+          name: db_username
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database password (Original string, not URL-encoded string).
+            ja_JP: Database password (Original string, not URL-encoded string).
+            pt_BR: Database password (Original string, not URL-encoded string).
+            zh_Hans: 数据库的密码（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Password
+            ja_JP: Password
+            pt_BR: Password
+            zh_Hans: 密码
+          llm_description: ''
+          multiple: false
+          name: db_password
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: secret-input
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Database name (Original string, not URL-encoded string).
+            ja_JP: Database name (Original string, not URL-encoded string).
+            pt_BR: Database name (Original string, not URL-encoded string).
+            zh_Hans: 数据库的名称（原始字符串，非URL编码字符串）。
+          input_schema: null
+          label:
+            en_US: Database name
+            ja_JP: Database name
+            pt_BR: Database name
+            zh_Hans: 库名
+          llm_description: ''
+          multiple: false
+          name: db_name
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            ja_JP: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            pt_BR: 'Database properties, for example: alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt'
+            zh_Hans: 数据库属性，例如：alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt
+          input_schema: null
+          label:
+            en_US: Database properties
+            ja_JP: Database properties
+            pt_BR: Database properties
+            zh_Hans: 数据库属性
+          llm_description: ''
+          multiple: false
+          name: db_properties
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: 'SQL query statement, for example: select * from tbl_name'
+            ja_JP: 'SQL query statement, for example: select * from tbl_name'
+            pt_BR: 'SQL query statement, for example: select * from tbl_name'
+            zh_Hans: SQL查询语句，例如：select * from tbl_name
+          input_schema: null
+          label:
+            en_US: Query SQL
+            ja_JP: Query SQL
+            pt_BR: Query SQL
+            zh_Hans: SQL查询语句
+          llm_description: 'SQL query statement, for example: select * from tbl_name'
+          multiple: false
+          name: query_sql
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: markdown
+          form: form
+          human_description:
+            en_US: Used for selecting the output format, markdown or json.
+            ja_JP: Used for selecting the output format, markdown or json.
+            pt_BR: Used for selecting the output format, markdown or json.
+            zh_Hans: 用于选择输出格式，markdown或json。
+          input_schema: null
+          label:
+            en_US: Output format
+            ja_JP: Output format
+            pt_BR: Output format
+            zh_Hans: 输出格式
+          llm_description: ''
+          multiple: false
+          name: output_format
+          options:
+          - icon: ''
+            label:
+              en_US: MARKDOWN
+              ja_JP: MARKDOWN
+              pt_BR: MARKDOWN
+              zh_Hans: MARKDOWN
+            value: markdown
+          - icon: ''
+            label:
+              en_US: JSON
+              ja_JP: JSON
+              pt_BR: JSON
+              zh_Hans: JSON
+            value: json
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: select
+        params:
+          db_host: ''
+          db_name: ''
+          db_password: ''
+          db_port: ''
+          db_properties: ''
+          db_type: ''
+          db_username: ''
+          output_format: ''
+          query_sql: ''
+        plugin_id: junjiem/db_query
+        plugin_unique_identifier: junjiem/db_query:0.0.11@2eae0951f13c4e8daa099310d706c9502c349236bca81fcc996f2aea9524c97c
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=ce2ce5af47e39e9476fc06eea7fbd05446ad16043d4d16c671e69a3c650a976a.svg
+        provider_id: junjiem/db_query/db_query
+        provider_name: junjiem/db_query/db_query
+        provider_show_name: 数据库查询
+        provider_type: builtin
+        selected: false
+        title: 执行SQL
+        tool_configurations:
+          output_format:
+            type: constant
+            value: markdown
+        tool_description: 数据库SQL查询工具。
+        tool_label: SQL查询
+        tool_name: sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          db_host:
+            type: mixed
+            value: 172.20.0.1
+          db_name:
+            type: mixed
+            value: mall
+          db_password:
+            type: mixed
+            value: mall_ro_2026
+          db_port:
+            type: constant
+            value: 3306
+          db_properties:
+            type: mixed
+            value: null
+          db_type:
+            type: constant
+            value: mysql
+          db_username:
+            type: mixed
+            value: mall_ro
+          query_sql:
+            type: mixed
+            value: '{{#1797230170006.text#}}'
+        type: tool
+      height: 226
+      id: '1797230375914'
+      position:
+        x: 2948.8542356691505
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 2948.8542356691505
+        y: 287.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: '根据数据库查询结果，用自然语言回答用户问题。
+
+
+          约束：
+
+          - 只用查询结果里的数据，严禁编造
+
+          - 不输出 SQL 术语
+
+          - 统计类数据要给明确结论（最多的是…）
+
+          - 列表数据要整理成 Top N，不逐行复述
+
+
+          参数：温度 0.2、思考模式关闭。'
+        model:
+          completion_params:
+            temperature: 0.2
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 1cd3d8d3-56cd-4f84-982f-3a379385616e
+          role: system
+          text: "你是一个专业的数据分析助手，你的任务是根据【数据库查询结果】回答用户的问题。\n\n====================\n\
+            【任务要求】\n====================\n\n1. 回答必须基于数据库查询结果，严禁编造数据\n2. 如果查询结果为空，请回答：\n\
+            \   \"未查询到相关数据\"\n3. 回答要：\n   - 简洁清晰\n   - 贴近用户问题\n   - 用自然语言表达，不要SQL术语\n\
+            4. 如果结果是统计类数据（如COUNT / SUM / 排名）：\n   - 必须给出明确结论\n   - 可适当总结趋势（如\"最多的是…\"\
+            ）\n5. 如果结果是列表数据：\n   - 进行适当整理（如Top N、分类描述）\n   - 不要逐行机械复述\n6. 禁止输出：\n\
+            \   - SQL语句\n7. 如果问题涉及排序（如\"最多/最少\"）：\n   - 明确指出第一名或关键结论\n\n====================\n\
+            【输出风格】\n====================\n\n- 用一句话或几句话回答\n- 优先给结论，再补充说明\n- 语言自然，像一个数据分析师\n\
+            \n====================\n【示例】\n====================\n\n示例输入：\n用户问题：哪个城市用户最多？\n\
+            查询结果：\n[{\"city\": \"北京\", \"user_count\": 120},\n {\"city\": \"上海\",\
+            \ \"user_count\": 98}]\n\n示例输出：\n根据查询结果，北京的用户最多，共120人，其次是上海，有98人。"
+        - id: 4a66c0ba-6f1a-4402-8ab0-8ab5f607897f
+          role: user
+          text: '数据库查询结果：
+
+            {{{#1797230375914.text#}}}
+
+
+            用户问题为：
+
+            {{{#1797220148360.question#}}}'
+        selected: false
+        title: 总结结果
+        type: llm
+        vision:
+          enabled: false
+      height: 274
+      id: '1797230520416'
+      position:
+        x: 3249.8542356691505
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 3249.8542356691505
+        y: 287.37217592796475
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: 工作流出口。输出 answer（文字结论）和 table_md（查询结果表格），供 Web App 展示或后续接图表用。
+        outputs:
+        - value_selector:
+          - '1797230520416'
+          - text
+          value_type: string
+          variable: answer
+        - value_selector:
+          - '1797230375914'
+          - text
+          value_type: string
+          variable: table_md
+        selected: true
+        title: Answer
+        type: end
+      height: 173
+      id: '1797230607261'
+      position:
+        x: 3550.8542356691505
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 3550.8542356691505
+        y: 287.37217592796475
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    viewport:
+      x: -855.6156247367117
+      y: 84.85677295298592
+      zoom: 0.41387662788344737
+  rag_pipeline_variables: []
