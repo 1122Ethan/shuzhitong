@@ -42,7 +42,7 @@
         <div class="chat-body" ref="chatBody">
           <div v-if="messages.length === 0" class="empty">
             <p class="empty-title">问点什么试试</p>
-            <p class="empty-sub">数据查询、规则问答，答案与图表由 Dify 工作流生成</p>
+            <p class="empty-sub">数据查询、规则问答、商品咨询 · 答案与图表由 Dify 工作流生成</p>
           </div>
 
           <div v-for="(m, i) in messages" :key="i" class="msg" :class="m.role">
@@ -78,7 +78,7 @@
           <textarea
             v-model="input"
             rows="2"
-            placeholder="例如：最近30天GMV趋势（Enter 发送，Shift+Enter 换行）"
+            placeholder="例如：按天的GMV趋势（Enter 发送，Shift+Enter 换行）"
             @keydown.enter.exact.prevent="submit()"
           ></textarea>
           <button class="send" :disabled="loading || !input.trim()" @click="submit()">

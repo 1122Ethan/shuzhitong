@@ -9,11 +9,13 @@
 
 对外契约不变（answer/sql/columns/rows/chart/sources），前端无需改动。
 """
+import os
 import re
 import time
 import uuid
 from datetime import datetime, timedelta
 
+import httpx
 from fastapi import APIRouter
 from pydantic import BaseModel
 from sqlalchemy import text
@@ -25,6 +27,10 @@ from app.ai.llm import LLMError, chat
 from app.db.session import engine
 
 router = APIRouter(tags=["ai"])
+
+# Dify 工作流配置（前端「走工作流」模式用）
+DIFY_BASE = os.getenv("DIFY_BASE_URL", "http://172.20.0.1:8080").rstrip("/")
+DIFY_APP_KEY = os.getenv("DIFY_APP_KEY", "").strip()
 
 # 数据类强特征词
 DATA_WORDS = (
@@ -65,6 +71,13 @@ RAG_SYSTEM = (
 
 
 class AskIn(BaseModel):
+    question: str
+    session_id: str | None = None
+
+
+class WorkflowIn(BaseModel):
+    """走 Dify 工作流的请求。"""
+
     question: str
     session_id: str | None = None
 
@@ -353,4 +366,67 @@ def ask_batch(body: AskIn):
         "items": items,
         "latency_ms": latency,
         "trace_id": trace_id,
+    }}
+
+
+# ============================================================ 走 Dify 工作流
+# 前端「工作流模式」调用：不经过后端的意图判断，直接把问题交给 Dify 工作流，
+# 由工作流决定走哪条分支、要不要出图，后端只做转发 + 原样返回。
+
+@router.post("/ai/workflow")
+def ask_via_workflow(body: WorkflowIn):
+    """把问题转发给 Dify 工作流，返回工作流的完整回答（可能含 ```echarts 代码块）。
+
+    返回 data.answer 是 Markdown 文本，前端需要自己解析：
+    - 普通文字直接渲染
+    - ```echarts 代码块用 ECharts 渲染成图
+    """
+    t0 = time.time()
+    question = (body.question or "").strip()
+
+    if not question:
+        return {"code": 1, "message": "问题不能为空", "data": None}
+    if not DIFY_APP_KEY:
+        return {"code": 1, "message": "未配置 DIFY_APP_KEY（Dify 应用 → 访问 API → 创建密钥）", "data": None}
+
+    try:
+        resp = httpx.post(
+            f"{DIFY_BASE}/v1/chat-messages",
+            headers={
+                "Authorization": f"Bearer {DIFY_APP_KEY}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "inputs": {},
+                "query": question,
+                "response_mode": "blocking",
+                "user": body.session_id or "web-user",
+            },
+            timeout=120,
+        )
+    except Exception as exc:  # noqa: BLE001
+        return {"code": 1, "message": f"调用工作流失败：{exc}", "data": None}
+
+    if resp.status_code != 200:
+        return {"code": 1,
+                "message": f"工作流返回 {resp.status_code}：{resp.text[:200]}",
+                "data": None}
+
+    try:
+        payload = resp.json()
+    except Exception:  # noqa: BLE001
+        return {"code": 1, "message": "工作流返回的不是 JSON", "data": None}
+
+    answer = payload.get("answer", "") or ""
+    latency = int((time.time() - t0) * 1000)
+
+    _save_trace(f"wf-{uuid.uuid4().hex[:8]}", body.session_id, question,
+                "dify_workflow", latency=latency)
+
+    return {"code": 0, "message": "ok", "data": {
+        "route": "dify_workflow",
+        "answer": answer,
+        "conversation_id": payload.get("conversation_id", ""),
+        "message_id": payload.get("message_id", ""),
+        "latency_ms": latency,
     }}
