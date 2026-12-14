@@ -66,7 +66,7 @@ cd /root && bash deploy-web.sh
 ```json
 {
   "route": "data_query",
-  "answer": "近30天GMV…",
+  "answer": "按天的GMV…",
   "sql": "SELECT …",
   "columns": ["日期", "GMV"],
   "rows": [["2026-11-01", 651158.37]],

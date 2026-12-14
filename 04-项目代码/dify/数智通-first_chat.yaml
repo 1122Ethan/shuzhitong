@@ -34,7 +34,7 @@ site:
   copyright: null
   custom_disclaimer: ''
   default_language: zh-Hans
-  description: '你好，我是通宝，你的电商数据分析小助手。
+  description: '你好，我是数智通，你的电商数据分析小助手。
 
 
     你可以这样问我：
@@ -2176,17 +2176,17 @@ workflow:
           default: ''
           form: llm
           human_description:
-            en_US: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
-            ja_JP: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
-            pt_BR: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
-            zh_Hans: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+            en_US: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
+            ja_JP: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
+            pt_BR: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
+            zh_Hans: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
           input_schema: null
           label:
             en_US: question
             ja_JP: question
             pt_BR: question
             zh_Hans: question
-          llm_description: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+          llm_description: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
           multiple: false
           name: question
           options: []
@@ -2220,9 +2220,9 @@ workflow:
           安全执行查询 → 结果总结 + 自动选择图表类型出图。
 
 
-          支持：销售额/订单/用户/退款等业务指标的即席分析。
+          支持：销售额/订单/用户/商品等业务指标的即席分析。
 
-          输入：一句中文问题，例如「近三十天GMV趋势」「各品类销售占比」
+          输入：一句中文问题，例如「按天的GMV趋势」「各品类销售占比」
 
           输出：文字结论 + 明细表 + 图表（折线/柱状/饼图）'
         tool_label: NL2SQL数据分析
@@ -2534,17 +2534,17 @@ workflow:
           default: ''
           form: llm
           human_description:
-            en_US: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
-            ja_JP: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
-            pt_BR: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
-            zh_Hans: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+            en_US: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
+            ja_JP: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
+            pt_BR: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
+            zh_Hans: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
           input_schema: null
           label:
             en_US: question
             ja_JP: question
             pt_BR: question
             zh_Hans: question
-          llm_description: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+          llm_description: 用户的中文问题，例如「各品类销售占比」「按天的GMV趋势」。
           multiple: false
           name: question
           options: []
@@ -2578,9 +2578,9 @@ workflow:
           安全执行查询 → 结果总结 + 自动选择图表类型出图。
 
 
-          支持：销售额/订单/用户/退款等业务指标的即席分析。
+          支持：销售额/订单/用户/商品等业务指标的即席分析。
 
-          输入：一句中文问题，例如「近三十天GMV趋势」「各品类销售占比」
+          输入：一句中文问题，例如「按天的GMV趋势」「各品类销售占比」
 
           输出：文字结论 + 明细表 + 图表（折线/柱状/饼图）'
         tool_label: NL2SQL数据分析

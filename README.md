@@ -5,6 +5,58 @@
 
 ---
 
+## 效果截图
+
+**主界面（空状态 + 快捷问题 + 输入框）**
+
+![主界面](docs/images/01-home.png)
+
+**按天的GMV趋势：左侧结论 + 右侧折线图**
+
+![趋势图](docs/images/02-trend.png)
+
+**同一回答的三个标签：数据（明细表）、SQL、出处**
+
+| 数据 | SQL |
+|---|---|
+| ![明细表](docs/images/03-trend-data.png) | ![SQL](docs/images/04-trend-sql.png) |
+
+**销量前10的商品（柱状图）**
+
+![柱状图](docs/images/05-bar.png)
+
+**各品类销售占比（饼图）· 各城市销售额对比（柱状图）**
+
+| 饼图 | 城市对比 |
+|---|---|
+| ![饼图](docs/images/11-pie.png) | ![城市对比](docs/images/10-city-bar.png) |
+
+**知识问答的出处（退款规则 → 03-业务规则.md；商品卖点 → PDF）**
+
+| 规则出处 | 商品出处 |
+|---|---|
+| ![规则出处](docs/images/12-sources-rules.png) | ![商品出处](docs/images/13-sources-product.png) |
+
+**Dify 原生界面（iframe 嵌入官方 Web App）**
+
+![原生界面](docs/images/14-native.png)
+
+**Dify 工作流（数智通 4 路分支；NL2SQL 子工作流）**
+
+![数智通工作流](docs/images/15-dify-workflow.png)
+
+![NL2SQL工作流](docs/images/16-nl2sql-workflow.png)
+
+**知识库：9 篇文档 / 召回测试 / 混合检索 + Rerank**
+
+| 文档列表 | 召回测试 | 检索设置 |
+|---|---|---|
+| ![文档](docs/images/17-kb-docs.png) | ![召回](docs/images/18-kb-recall-product.png) | ![设置](docs/images/20-kb-settings.png) |
+
+> 更早版本的截图留在 `docs/images/legacy-*.png`。
+
+---
+
 ## 先看这个：哪些是官方教材的，哪些是本项目拓展的
 
 > 官方教材：`就业班学习资料3/01-讲义/⑦ [项目] Dify电商智析系统/`
