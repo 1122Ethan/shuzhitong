@@ -29,19 +29,35 @@ dependencies:
     version: null
 kind: app
 site:
-  chat_color_theme: null
+  chat_color_theme: ''
   chat_color_theme_inverted: false
   copyright: null
   custom_disclaimer: ''
   default_language: zh-Hans
-  description: null
+  description: '你好，我是通宝，你的电商数据分析小助手。
+
+
+    你可以这样问我：
+
+    · 看走势 →「按天的GMV趋势」
+
+    · 看排行 →「销量前10的商品」「各品类销售占比」
+
+    · 看城市 →「各城市销售额对比」
+
+    · 查规则 →「退款规则是什么」
+
+    · 看商品 →「iPhone 15 Pro 有什么卖点」
+
+
+    一句话就行，我会帮你查数据、画图表，再告诉你结论。'
   icon: 🤖
   icon_background: '#FFEAD5'
   icon_type: emoji
-  input_placeholder: null
-  privacy_policy: null
+  input_placeholder: 例如：按天的GMV趋势、销量前10的商品
+  privacy_policy: ''
   show_workflow_steps: true
-  title: first_chat
+  title: 数智通
   use_icon_as_answer_icon: false
 version: 0.7.0
 workflow:
@@ -94,19 +110,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: knowledge-retrieval
-        targetType: llm
-      id: 1796045166835--1796045191422-target
-      selected: false
-      source: '1796045166835'
-      sourceHandle: source
-      target: '1796045191422'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
         sourceType: if-else
         targetType: llm
       id: 1796043686058-d2c55285-26c3-4ded-86c4-6e179a287502-1796093653872-target
@@ -134,113 +137,9 @@ workflow:
         isInIteration: false
         isInLoop: false
         sourceType: llm
-        targetType: answer
-      id: 1796045191422-source-1796094581598-target
-      selected: false
-      source: '1796045191422'
-      sourceHandle: source
-      target: '1796094581598'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: if-else
-        targetType: llm
-      id: 1796043686058-false-1796094621655-target
-      selected: false
-      source: '1796043686058'
-      sourceHandle: 'false'
-      target: '1796094621655'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: llm
-        targetType: answer
-      id: 1796094621655-source-1796094663974-target
-      selected: false
-      source: '1796094621655'
-      sourceHandle: source
-      target: '1796094663974'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: if-else
-        targetType: code
-      id: 1796043686058-506ae743-d298-44ee-a77b-fae23a3c540f-1796095853487-target
-      selected: false
-      source: '1796043686058'
-      sourceHandle: 506ae743-d298-44ee-a77b-fae23a3c540f
-      target: '1796095853487'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: code
-        targetType: iteration
-      id: 1796095853487-source-1796095964284-target
-      selected: false
-      source: '1796095853487'
-      sourceHandle: source
-      target: '1796095964284'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: true
-        isInLoop: false
-        iteration_id: '1796095964284'
-        sourceType: iteration-start
-        targetType: http-request
-      id: 1796095964284start-source-1796095990645-target
-      selected: false
-      source: 1796095964284start
-      sourceHandle: source
-      target: '1796095990645'
-      targetHandle: target
-      type: custom
-      zIndex: 1001
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: iteration
-        targetType: code
-      id: 1796095964284-source-1796096151136-target
-      selected: false
-      source: '1796095964284'
-      sourceHandle: source
-      target: '1796096151136'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: code
-        targetType: answer
-      id: 1796096151136-source-1796096263395-target
-      selected: false
-      source: '1796096151136'
-      sourceHandle: source
-      target: '1796096263395'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: llm
         targetType: tool
       id: 1797211095475-source-1797211735137-target
+      selected: false
       source: '1797211095475'
       sourceHandle: source
       target: '1797211735137'
@@ -253,6 +152,7 @@ workflow:
         sourceType: llm
         targetType: tool
       id: 1797211095475-source-1797211747959-target
+      selected: false
       source: '1797211095475'
       sourceHandle: source
       target: '1797211747959'
@@ -265,6 +165,7 @@ workflow:
         sourceType: llm
         targetType: tool
       id: 1797211095475-source-1797211755142-target
+      selected: false
       source: '1797211095475'
       sourceHandle: source
       target: '1797211755142'
@@ -277,6 +178,7 @@ workflow:
         sourceType: llm
         targetType: tool
       id: 1797211095475-source-1797211762011-target
+      selected: false
       source: '1797211095475'
       sourceHandle: source
       target: '1797211762011'
@@ -289,6 +191,7 @@ workflow:
         sourceType: tool
         targetType: if-else
       id: 1797211762011-source-1797210473047-target
+      selected: false
       source: '1797211762011'
       sourceHandle: source
       target: '1797210473047'
@@ -301,6 +204,7 @@ workflow:
         sourceType: tool
         targetType: if-else
       id: 1797211735137-source-1797210473047-target
+      selected: false
       source: '1797211735137'
       sourceHandle: source
       target: '1797210473047'
@@ -313,6 +217,7 @@ workflow:
         sourceType: tool
         targetType: if-else
       id: 1797211755142-source-1797210473047-target
+      selected: false
       source: '1797211755142'
       sourceHandle: source
       target: '1797210473047'
@@ -325,6 +230,7 @@ workflow:
         sourceType: tool
         targetType: if-else
       id: 1797211747959-source-1797210473047-target
+      selected: false
       source: '1797211747959'
       sourceHandle: source
       target: '1797210473047'
@@ -337,6 +243,7 @@ workflow:
         sourceType: if-else
         targetType: tool
       id: 1797210473047-true-1797213301585-target
+      selected: false
       source: '1797210473047'
       sourceHandle: 'true'
       target: '1797213301585'
@@ -349,6 +256,7 @@ workflow:
         sourceType: if-else
         targetType: tool
       id: 1797210473047-5ee74ed4-8025-46b4-bf9a-c3b5b745accc-1797213316538-target
+      selected: false
       source: '1797210473047'
       sourceHandle: 5ee74ed4-8025-46b4-bf9a-c3b5b745accc
       target: '1797213316538'
@@ -361,6 +269,7 @@ workflow:
         sourceType: if-else
         targetType: tool
       id: 1797210473047-082f9ada-1f03-4e0b-8298-247ac9106a96-1797213325657-target
+      selected: false
       source: '1797210473047'
       sourceHandle: 082f9ada-1f03-4e0b-8298-247ac9106a96
       target: '1797213325657'
@@ -373,6 +282,7 @@ workflow:
         sourceType: if-else
         targetType: code
       id: 1797210473047-false-1797213706727-target
+      selected: false
       source: '1797210473047'
       sourceHandle: 'false'
       target: '1797213706727'
@@ -385,6 +295,7 @@ workflow:
         sourceType: tool
         targetType: code
       id: 1797213301585-source-1797213706727-target
+      selected: false
       source: '1797213301585'
       sourceHandle: source
       target: '1797213706727'
@@ -397,6 +308,7 @@ workflow:
         sourceType: tool
         targetType: code
       id: 1797213316538-source-1797213706727-target
+      selected: false
       source: '1797213316538'
       sourceHandle: source
       target: '1797213706727'
@@ -409,6 +321,7 @@ workflow:
         sourceType: tool
         targetType: code
       id: 1797213325657-source-1797213706727-target
+      selected: false
       source: '1797213325657'
       sourceHandle: source
       target: '1797213706727'
@@ -421,6 +334,7 @@ workflow:
         sourceType: code
         targetType: answer
       id: 1797213706727-source-1797214164296-target
+      selected: false
       source: '1797213706727'
       sourceHandle: source
       target: '1797214164296'
@@ -433,6 +347,7 @@ workflow:
         sourceType: if-else
         targetType: tool
       id: 1796043686058-true-1797231824241-target
+      selected: false
       source: '1796043686058'
       sourceHandle: 'true'
       target: '1797231824241'
@@ -445,6 +360,7 @@ workflow:
         sourceType: tool
         targetType: llm
       id: 1797231824241-source-1797211095475-target
+      selected: false
       source: '1797231824241'
       sourceHandle: source
       target: '1797211095475'
@@ -457,26 +373,395 @@ workflow:
         sourceType: tool
         targetType: if-else
       id: 1797231824241-source-1797210473047-target
+      selected: false
       source: '1797231824241'
       sourceHandle: source
       target: '1797210473047'
       targetHandle: target
       type: custom
       zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1796045166835-source-1797238544738-target
+      selected: false
+      source: '1796045166835'
+      sourceHandle: source
+      target: '1797238544738'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1797238544738-source-1796045191422-target
+      selected: false
+      source: '1797238544738'
+      sourceHandle: source
+      target: '1796045191422'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1796045191422-source-1797238607329-target
+      selected: false
+      source: '1796045191422'
+      sourceHandle: source
+      target: '1797238607329'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1797238607329-source-1796094581598-target
+      selected: false
+      source: '1797238607329'
+      sourceHandle: source
+      target: '1796094581598'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796043686058-506ae743-d298-44ee-a77b-fae23a3c540f-1797242412799-target
+      selected: false
+      source: '1796043686058'
+      sourceHandle: 506ae743-d298-44ee-a77b-fae23a3c540f
+      target: '1797242412799'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1797242412799-source-1797242261456-target
+      selected: false
+      source: '1797242412799'
+      sourceHandle: source
+      target: '1797242261456'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796043686058-false-1797242536948-target
+      selected: false
+      source: '1796043686058'
+      sourceHandle: 'false'
+      target: '1797242536948'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1797242536948-source-1796094663974-target
+      selected: false
+      source: '1797242536948'
+      sourceHandle: source
+      target: '1796094663974'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1797242261456-source-1797242987544-target
+      selected: false
+      source: '1797242261456'
+      sourceHandle: source
+      target: '1797242987544'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: iteration-start
+        targetType: tool
+      id: 1797242987544start-source-1797243457384-target
+      selected: false
+      source: 1797242987544start
+      sourceHandle: source
+      target: '1797243457384'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: tool
+        targetType: llm
+      id: 1797243457384-source-17972435382680-target
+      selected: false
+      source: '1797243457384'
+      sourceHandle: source
+      target: '17972435382680'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: llm
+        targetType: tool
+      id: 17972435382680-source-17972437131341-target
+      selected: false
+      source: '17972435382680'
+      sourceHandle: source
+      target: '17972437131341'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: llm
+        targetType: tool
+      id: 17972435382680-source-17972437131342-target
+      selected: false
+      source: '17972435382680'
+      sourceHandle: source
+      target: '17972437131342'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: llm
+        targetType: tool
+      id: 17972435382680-source-17972437131340-target
+      selected: false
+      source: '17972435382680'
+      sourceHandle: source
+      target: '17972437131340'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: llm
+        targetType: tool
+      id: 17972435382680-source-17972437131343-target
+      selected: false
+      source: '17972435382680'
+      sourceHandle: source
+      target: '17972437131343'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: if-else
+        targetType: tool
+      id: 17972439238570-true-17972439238571-target
+      selected: false
+      source: '17972439238570'
+      sourceHandle: 'true'
+      target: '17972439238571'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: if-else
+        targetType: tool
+      id: 17972439238570-5ee74ed4-8025-46b4-bf9a-c3b5b745accc-17972439238572-target
+      selected: false
+      source: '17972439238570'
+      sourceHandle: 5ee74ed4-8025-46b4-bf9a-c3b5b745accc
+      target: '17972439238572'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: if-else
+        targetType: tool
+      id: 17972439238570-082f9ada-1f03-4e0b-8298-247ac9106a96-17972439238573-target
+      selected: false
+      source: '17972439238570'
+      sourceHandle: 082f9ada-1f03-4e0b-8298-247ac9106a96
+      target: '17972439238573'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: tool
+        targetType: if-else
+      id: 17972437131342-source-17972439238570-target
+      selected: false
+      source: '17972437131342'
+      sourceHandle: source
+      target: '17972439238570'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: tool
+        targetType: if-else
+      id: 17972437131341-source-17972439238570-target
+      selected: false
+      source: '17972437131341'
+      sourceHandle: source
+      target: '17972439238570'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: tool
+        targetType: if-else
+      id: 17972437131340-source-17972439238570-target
+      selected: false
+      source: '17972437131340'
+      sourceHandle: source
+      target: '17972439238570'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: tool
+        targetType: if-else
+      id: 17972437131343-source-17972439238570-target
+      selected: false
+      source: '17972437131343'
+      sourceHandle: source
+      target: '17972439238570'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: tool
+        targetType: code
+      id: 17972439238571-source-1797244257020-target
+      selected: false
+      source: '17972439238571'
+      sourceHandle: source
+      target: '1797244257020'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: tool
+        targetType: code
+      id: 17972439238572-source-1797244257020-target
+      selected: false
+      source: '17972439238572'
+      sourceHandle: source
+      target: '1797244257020'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        sourceType: tool
+        targetType: code
+      id: 17972439238573-source-1797244257020-target
+      selected: false
+      source: '17972439238573'
+      sourceHandle: source
+      target: '1797244257020'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1797242987544-source-1797244544218-target
+      selected: false
+      source: '1797242987544'
+      sourceHandle: source
+      target: '1797244544218'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1797244544218-source-1797244508627-target
+      selected: false
+      source: '1797244544218'
+      sourceHandle: source
+      target: '1797244508627'
+      targetHandle: target
+      type: custom
+      zIndex: 0
     nodes:
     - data:
+        desc: 工作流入口，接收用户的中文问题。后面所有节点都以它为分析目标。
         selected: false
         title: 用户输入
         type: start
         variables: []
-      height: 71
+      height: 115
       id: '1796026833237'
       position:
-        x: -745.4899088699228
-        y: 376.3616055547529
+        x: -740.5233889373758
+        y: 383.8730531683336
       positionAbsolute:
-        x: -745.4899088699228
-        y: 376.3616055547529
+        x: -740.5233889373758
+        y: 383.8730531683336
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -487,31 +772,35 @@ workflow:
         context:
           enabled: false
           variable_selector: []
+        desc: '用 LLM 把问题分成五类：data_query / rag / batch / qa / clarify。
+
+          温度 0，结构化输出，只输出 intent 字段。'
         model:
           completion_params:
-            temperature: 0.7
+            temperature: 0
+            thinking: false
           mode: chat
           name: deepseek-flash
           provider: langgenius/deepseek/deepseek
         prompt_template:
         - id: b7d285a3-1f33-45c2-af8c-b39fa6d6cab6
           role: system
-          text: '你是意图分类器。只输出 JSON，不要解释。
-
-            分类规则：
-
-            - data_query：涉及数字、GMV、销售额、订单、退款、销量、占比、排行、趋势、城市、品类、复购、库存
-
-            - rag：涉及规则、政策、口径定义、怎么算、能不能退、发货时效
-
-            - qa：寒暄、问你能做什么、与业务无关
-
-            - clarify：太模糊，缺关键信息
-
-            - batch：用户一次要求多个指标或批量查询，比如"把GMV、品类占比、整体概览都发我"
-
-
-            intent 只能取上面五个值之一。'
+          text: "你是电商数据分析系统「数智通」的问题分类器。\n根据用户的自然语言问题，判断它属于下面哪一类。\n\n【五个分类】\n\n1. data_query\
+            \ —— 需要用数据库统计/查询才能回答的问题\n   包括：GMV、销售额、订单量、客单价、用户数、销量、\n   占比、趋势、排名、TopN、对比、按天/周/月统计等。\n\
+            \   例：「按天的GMV趋势」「销量前10的商品」「各品类销售占比」\n       「各城市销售额对比」「哪个城市销售额最高」\n\n\
+            2. rag —— 需要查资料/文档才能回答的问题\n   包括：业务规则、退款政策、指标口径、表结构说明、常见问法、\n   商品资料（产品卖点、参数、适用人群、使用场景、价格定位）等。\n\
+            \   例：「退款规则是什么」「七天无理由退货的条件」\n       「GMV怎么算」「iPhone 15 Pro 有什么卖点」\n  \
+            \     「MacBook Air M3 续航多久」\n\n3. batch —— 一次问多个指标、需要拆开分别查询的问题\n   特征：含「和、以及、顺便、同时、都发我、都要」等，\n\
+            \   且涉及两个以上相互独立的指标。\n   例：「把GMV趋势和品类占比都发我」「同时查一下销量和销售额」\n\n4. qa —— 打招呼、闲聊、与电商无关的问题\n\
+            \   例：「你好」「在吗」「帮我写首诗」「今天天气怎么样」\n\n5. clarify —— 问题太模糊、范围不清，需要先追问才能查\n\
+            \   例：「看看数据」「最近怎么样」「哪个好」「帮我分析一下」\n\n【判定优先级】\n1. 涉及两个以上独立指标且要分开查 → batch\n\
+            2. 能在资料/文档里查到答案（规则、政策、口径、商品资料） → rag\n3. 需要查数据库统计 → data_query\n4. 太模糊、范围不清\
+            \ → clarify\n5. 其余（打招呼、闲聊、无关） → qa\n\n【输出要求】\n只输出一个 JSON 对象，不要 markdown、不要任何多余文字：\n\
+            {\"intent\":\"...\"}\n\nintent 只能是这五个值之一：\ndata_query / rag / batch /\
+            \ qa / clarify\n\n【示例】\n用户：「你好」 → {\"intent\":\"qa\"}\n用户：「最近生意怎么样」 →\
+            \ {\"intent\":\"clarify\"}\n用户：「各品类销售占比」 → {\"intent\":\"data_query\"\
+            }\n用户：「退款规则是什么」 → {\"intent\":\"rag\"}\n用户：「iPhone 15 Pro 有什么卖点」 → {\"\
+            intent\":\"rag\"}\n用户：「把GMV趋势和品类占比都发我」 → {\"intent\":\"batch\"}"
         - id: 156bb8e5-62cc-4851-baeb-72b13dc5c2bf
           role: user
           text: '{{#sys.query#}}'
@@ -535,14 +824,14 @@ workflow:
         type: llm
         vision:
           enabled: false
-      height: 86
+      height: 162
       id: '1796043172330'
       position:
-        x: -356.35100702330874
-        y: 397.3616055547529
+        x: -397.73867312786695
+        y: 404.8730531683336
       positionAbsolute:
-        x: -356.35100702330874
-        y: 397.3616055547529
+        x: -397.73867312786695
+        y: 404.8730531683336
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -575,19 +864,20 @@ workflow:
           logical_operator: and
         - case_id: 506ae743-d298-44ee-a77b-fae23a3c540f
           conditions:
-          - comparison_operator: is
-            id: 571d51e9-d967-41d6-9232-a4aa0267dbed
+          - comparison_operator: contains
+            id: 24afa4cf-ba6f-4c76-8423-6f8f2f218908
             value: batch
-            varType: object
+            varType: string
             variable_selector:
             - '1796043172330'
             - structured_output
             - intent
           logical_operator: and
+        desc: 按意图分流：data_query 走 NL2SQL、rag 走知识库、batch 走批量、其余落到 ELSE 由闲聊引导处理。
         selected: false
-        title: 条件分支
+        title: 条件分支(意图分流）
         type: if-else
-      height: 290
+      height: 350
       id: '1796043686058'
       position:
         x: -49.336677546833016
@@ -604,6 +894,9 @@ workflow:
     - data:
         dataset_ids:
         - 8vTWy+Gw4dycvEEJ3F07pNXj7f9K1iNkKG6RT5fWHeEyb+ongUQPETuMBsuCkqWO
+        desc: '在数智通知识库里做向量检索，取最相关的 4 条。
+
+          库里有 5 篇规则文档 + 4 份商品说明 PDF。。'
         metadata_filtering_mode: automatic
         metadata_model_config:
           completion_params:
@@ -627,7 +920,7 @@ workflow:
         selected: false
         title: 知识检索
         type: knowledge-retrieval
-      height: 88
+      height: 164
       id: '1796045166835'
       position:
         x: 621.5675563573523
@@ -647,6 +940,9 @@ workflow:
           variable_selector:
           - '1796045166835'
           - result
+        desc: '根据检索到的资料回答问题。
+
+          约束：只用资料内容、不编造、资料没有就说没有。'
         model:
           completion_params:
             temperature: 0
@@ -668,17 +964,17 @@ workflow:
           text: '{{#sys.query#}}'
         reasoning_format: separated
         selected: false
-        title: LLM 2
+        title: 知识问答
         type: llm
         vision:
           enabled: false
-      height: 86
+      height: 146
       id: '1796045191422'
       position:
-        x: 922.5675563573523
+        x: 1286.7790180774648
         y: 523.5690248316364
       positionAbsolute:
-        x: 922.5675563573523
+        x: 1286.7790180774648
         y: 523.5690248316364
       selected: false
       sourcePosition: right
@@ -690,6 +986,9 @@ workflow:
         context:
           enabled: false
           variable_selector: []
+        desc: '把口语化问题改写成更适合检索的说法，提高召回率。
+
+          例如"退款怎么弄" → "七天无理由退货条件 退款时效"。'
         model:
           completion_params:
             temperature: 0
@@ -710,11 +1009,11 @@ workflow:
           text: ''
         reasoning_format: separated
         selected: false
-        title: 查询改写
+        title: 问题改写
         type: llm
         vision:
           enabled: false
-      height: 86
+      height: 162
       id: '1796093653872'
       position:
         x: 321.56755635735226
@@ -729,18 +1028,19 @@ workflow:
       width: 241
       zIndex: 0
     - data:
-        answer: '{{#1796045191422.text#}}'
+        answer: '{{#1797238607329.bundle#}}'
+        desc: 知识库分支的出口，输出打包后的回答（文字 + 出处块）。
         selected: false
-        title: 直接回复 2
+        title: 回复知识问答
         type: answer
         variables: []
-      height: 101
+      height: 145
       id: '1796094581598'
       position:
-        x: 1223.5675563573523
+        x: 2069.5314515345235
         y: 523.5690248316364
       positionAbsolute:
-        x: 1223.5675563573523
+        x: 2069.5314515345235
         y: 523.5690248316364
       selected: false
       sourcePosition: right
@@ -749,270 +1049,20 @@ workflow:
       width: 241
       zIndex: 0
     - data:
-        context:
-          enabled: false
-          variable_selector: []
-        model:
-          completion_params:
-            temperature: 0.7
-          mode: chat
-          name: deepseek-flash
-          provider: langgenius/deepseek/deepseek
-        prompt_template:
-        - id: 25430183-d35c-4426-a03d-2607e17e3fc4
-          role: system
-          text: 你是电商数据分析助手"数智通"。简短回答；涉及业务数字时引导用户问具体指标。
-        - id: ed0fdc18-5a08-4e28-a24e-b5a9b6f6f0f9
-          role: user
-          text: '
-
-            {{#sys.query#}} '
-        reasoning_format: separated
-        selected: false
-        title: LLM 4
-        type: llm
-        vision:
-          enabled: false
-      height: 86
-      id: '1796094621655'
-      position:
-        x: 240.1416327041153
-        y: 818.2544579444467
-      positionAbsolute:
-        x: 240.1416327041153
-        y: 818.2544579444467
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 241
-      zIndex: 0
-    - data:
-        answer: '{{#1796094621655.text#}}'
+        answer: '{{#1797242536948.text#}}'
+        desc: 引导分支的出口，输出引导话术。
         selected: false
         title: 直接回复 3
         type: answer
         variables: []
-      height: 101
+      height: 129
       id: '1796094663974'
       position:
-        x: 627.2827709304399
+        x: 621.5675563573523
         y: 1003.0668586339757
       positionAbsolute:
-        x: 627.2827709304399
+        x: 621.5675563573523
         y: 1003.0668586339757
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 241
-      zIndex: 0
-    - data:
-        code: "def main(query: str) -> dict:\n    import re\n\n    SPLIT = re.compile(r\"\
-          [和、，,；;]|同时|还要|以及|再查|顺便|另外\")\n    PREFIXES = (\"帮我\", \"查一下\", \"查下\",\
-          \ \"查一查\", \"查\", \"把\", \"看看\",\n                \"看一下\", \"统计一下\", \"\
-          统计\", \"分析一下\", \"分析\")\n    SUFFIXES = (\"都发给我\", \"都发我\", \"都给我\", \"\
-          一起发我\", \"发给我\",\n                \"发我\", \"给我\", \"都列出来\", \"列出来\", \"\
-          一起\", \"都要\", \"全部\", \"都\")\n    ALIAS = {\n        \"gmv趋势\": \"近三十天GMV趋势\"\
-          ,\n        \"gmv\": \"近三十天GMV趋势\",\n        \"品类占比\": \"各品类销售占比\",\n   \
-          \     \"销售占比\": \"各品类销售占比\",\n        \"退款率\": \"退款率是多少\",\n        \"客单价\"\
-          : \"客单价是多少\",\n        \"订单数\": \"最近30天订单数\",\n        \"订单量\": \"最近30天订单数\"\
-          ,\n        \"销量排行\": \"销量前10的商品\",\n        \"top10\": \"销量前10的商品\",\n \
-          \   }\n\n    raw = (query or \"\").strip()\n    if not raw:\n        return\
-          \ {\"items\": [\"近三十天GMV趋势\"]}\n\n    out = []\n    for part in SPLIT.split(raw):\n\
-          \        p = part.strip()\n        changed = True\n        while changed:\n\
-          \            changed = False\n            for pre in PREFIXES:\n       \
-          \         if p.startswith(pre):\n                    p = p[len(pre):].strip()\n\
-          \                    changed = True\n            for suf in SUFFIXES:\n\
-          \                if p.endswith(suf):\n                    p = p[:-len(suf)].strip()\n\
-          \                    changed = True\n        p = p.strip(\" ？?。.：:，,\")\n\
-          \        if not p:\n            continue\n        low = p.lower()\n    \
-          \    for k, full in ALIAS.items():\n            if low == k or (len(p) <=\
-          \ len(k) + 2 and k in low):\n                p = full\n                break\n\
-          \        if p not in out:\n            out.append(p)\n\n    if not out:\n\
-          \        out = [\"近三十天GMV趋势\"]\n\n    return {\"items\": out[:5]}"
-        code_language: python3
-        outputs:
-          items:
-            children: null
-            type: array[string]
-        selected: false
-        title: 代码执行 2
-        type: code
-        variables:
-        - value_selector:
-          - sys
-          - query
-          value_type: string
-          variable: query
-      height: 50
-      id: '1796095853487'
-      position:
-        x: 280.25459448265843
-        y: 687.1873772754582
-      positionAbsolute:
-        x: 280.25459448265843
-        y: 687.1873772754582
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 241
-      zIndex: 0
-    - data:
-        error_handle_mode: terminated
-        flatten_output: true
-        height: 208
-        is_parallel: false
-        iterator_input_type: array[string]
-        iterator_selector:
-        - '1796095853487'
-        - items
-        output_selector:
-        - '1796095990645'
-        - body
-        output_type: array[string]
-        parallel_nums: 10
-        selected: false
-        start_node_id: 1796095964284start
-        title: 迭代
-        type: iteration
-        width: 385
-      height: 208
-      id: '1796095964284'
-      position:
-        x: 581.2545944826584
-        y: 687.1873772754582
-      positionAbsolute:
-        x: 581.2545944826584
-        y: 687.1873772754582
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 385
-      zIndex: 0
-    - data:
-        desc: ''
-        isInIteration: true
-        selected: false
-        title: ''
-        type: iteration-start
-      draggable: false
-      height: 48
-      id: 1796095964284start
-      parentId: '1796095964284'
-      position:
-        x: 24
-        y: 68
-      positionAbsolute:
-        x: 605.2545944826584
-        y: 755.1873772754582
-      selectable: false
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom-iteration-start
-      width: 44
-      zIndex: 1001
-    - data:
-        authorization:
-          config: null
-          type: no-auth
-        body:
-          data:
-          - id: key-value-105
-            key: ''
-            type: text
-            value: '{"question": "{{#1796095964284.item#}}"}'
-          type: json
-        headers: ''
-        isInIteration: true
-        isInLoop: false
-        iteration_id: '1796095964284'
-        method: post
-        params: ''
-        retry_config:
-          max_retries: 3
-          retry_enabled: false
-          retry_interval: 100
-        selected: false
-        ssl_verify: false
-        timeout:
-          max_connect_timeout: 0
-          max_read_timeout: 0
-          max_write_timeout: 0
-        title: HTTP 请求 2
-        type: http-request
-        url: http://172.20.0.1:8000/api/v1/ai/ask
-        variables: []
-      height: 106
-      id: '1796095990645'
-      parentId: '1796095964284'
-      position:
-        x: 128
-        y: 68
-      positionAbsolute:
-        x: 709.2545944826584
-        y: 755.1873772754582
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 241
-      zIndex: 1001
-    - data:
-        code: "def main(items: list) -> dict:\n    import json\n\n    lines = []\n\
-          \    for i, raw in enumerate(items or [], 1):\n        try:\n          \
-          \  body = raw.get(\"body\") if isinstance(raw, dict) else raw\n        \
-          \    payload = body if isinstance(body, dict) else json.loads(body)\n  \
-          \          data = payload.get(\"data\") or {}\n            ans = (data.get(\"\
-          answer\") or \"\").strip()\n            lines.append(f\"{i}. {ans[:400]\
-          \ if ans else '（无回答）'}\")\n        except Exception as exc:\n          \
-          \  lines.append(f\"{i}. 查询失败：{exc}\")\n\n    return {\"summary\": \"【批量查询结果】\\\
-          n\\n\" + \"\\n\\n\".join(lines)}"
-        code_language: python3
-        outputs:
-          summary:
-            children: null
-            type: string
-        selected: false
-        title: 汇总
-        type: code
-        variables:
-        - value_selector:
-          - '1796095964284'
-          - output
-          value_type: array[string]
-          variable: items
-      height: 50
-      id: '1796096151136'
-      position:
-        x: 1026.2545944826584
-        y: 687.1873772754582
-      positionAbsolute:
-        x: 1026.2545944826584
-        y: 687.1873772754582
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 241
-      zIndex: 0
-    - data:
-        answer: '{{#1796096151136.summary#}}'
-        selected: false
-        title: 直接回复 4
-        type: answer
-        variables: []
-      height: 101
-      id: '1796096263395'
-      position:
-        x: 1327.2545944826584
-        y: 687.1873772754582
-      positionAbsolute:
-        x: 1327.2545944826584
-        y: 687.1873772754582
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1051,10 +1101,11 @@ workflow:
             - '1797211747959'
             - text
           logical_operator: and
+        desc: 按 output_type 分流：line → 线性图表、bar → 柱状图、pie → 饼图。其余情况落到 ELSE，不画图。
         selected: false
-        title: 条件分支 2
+        title: '图表分支 '
         type: if-else
-      height: 218
+      height: 278
       id: '1797210473047'
       position:
         x: 1659.0166666271693
@@ -1072,6 +1123,9 @@ workflow:
         context:
           enabled: false
           variable_selector: []
+        desc: '判断该画哪种图，输出 {"output_type","title","data","classify"} 四个字段。
+
+          温度 0，思考模式关，否则 JSON 会解析失败。'
         model:
           completion_params:
             temperature: 0
@@ -1088,9 +1142,9 @@ workflow:
             - \"bar\"：柱状图，适用于分类对比、排名、分布\n- \"pie\"：饼图，适用于占比、比例、构成\n- \"\"：不适合生成图表\n\
             \n【第一步：判断用户意图（优先级最高，覆盖后面所有规则）】\n- 出现\"占比 / 比例 / 构成 / 份额 / 百分比\" → pie\n\
             - 出现\"前N名 / 前10 / 排名 / 排行 / 卖得最好 / 最多 / 最少 / TOP\" → bar\n- 出现\"趋势 / 走势\
-            \ / 变化 / 每天 / 每日 / 近N天 / 近30天 / 按月 / 按周\" → line\n- 单值问题（\"是多少\"\"多少\"\
-            \"几个\"\"总额\"）→ \"\"\n\n【第二步：数据结构校验】\n只有同时满足以下条件，才允许生成图表：\n- 查询结果至少包含 2\
-            \ 条数据\n- 能明确识别 1 个分类字段\n- 能明确识别 1 个数值字段\n- 分类字段和数值字段一一对应\n\n【第三步：禁止生成图表的情况】\n\
+            \ / 变化 / 每天 / 每日 / 近N天 / 按月 / 按周\" → line\n- 单值问题（\"是多少\"\"多少\"\"几个\"\"\
+            总额\"）→ \"\"\n\n【第二步：数据结构校验】\n只有同时满足以下条件，才允许生成图表：\n- 查询结果至少包含 2 条数据\n-\
+            \ 能明确识别 1 个分类字段\n- 能明确识别 1 个数值字段\n- 分类字段和数值字段一一对应\n\n【第三步：禁止生成图表的情况】\n\
             遇到以下任一情况，必须返回空图表：\n- 只有 1 条数据\n- 没有数值字段\n- 没有分类字段\n- 查询结果为空\n- 数据无法形成趋势、对比或占比\n\
             - 数据明显不完整，无法保证 classify 和 data 数量一致\n\n【字段选择规则】\n- classify：优先选时间字段或分类名称字段，例如日期、月份、商品名、地区名、品类名\n\
             - data：优先选数值字段，例如销售额、订单量、数量、人数、金额、占比\n- 如果结果里有占比列（ratio / 百分比），data 优先用占比列\n\
@@ -1102,22 +1156,22 @@ workflow:
             - 所有值必须是双引号字符串\n- 不能使用单引号，不能有注释，不能有尾逗号\n- 不允许输出 markdown 代码块，不允许用 ```json\
             \ 或 ``` 包裹\n- 不允许输出解释说明，不允许输出多余字段，不允许换成数组格式\n- data 与 classify 必须用英文分号\
             \ \";\" 连接，两者数量必须严格一致\n- 第一个字符必须是 {，最后一个字符必须是 }\n\n正确示例：\n{\"output_type\"\
-            :\"pie\",\"title\":\"各品类销售占比\",\"data\":\"44.12;16.25\",\"classify\":\"\
-            3C数码;美妆个护\"}\n\n错误示例（字段名没有引号，会导致解析失败）：\n{output_type:\"pie\",title:\"\
-            各品类销售占比\"}\n\n错误示例（用了单引号）：\n{'output_type':'pie'}\n\n【本项目完整示例】\n\n示例1\n\
-            用户问题：\"各品类销售占比\"\n查询结果：\n| category_name | sales_amount | sales_ratio\
-            \ |\n| 3C数码 | 41524188.04 | 0.441207 |\n| 美妆个护 | 15296320.21 | 0.162528\
-            \ |\n| 家居家装 | 11014432.78 | 0.117032 |\n输出：\n{\"output_type\":\"pie\"\
-            ,\"title\":\"各品类销售占比\",\"data\":\"44.12;16.25;11.7\",\"classify\":\"3C数码;美妆个护;家居家装\"\
-            }\n\n示例2\n用户问题：\"销量前10的商品\"\n查询结果：\n| product_name | sales_qty |\n| 食品生鲜热销商品142\
-            \ | 7770 |\n| 食品生鲜热销商品126 | 6957 |\n输出：\n{\"output_type\":\"bar\",\"title\"\
-            :\"销量前10的商品\",\"data\":\"7770;6957\",\"classify\":\"食品生鲜热销商品142;食品生鲜热销商品126\"\
-            }\n\n示例3\n用户问题：\"近三十天GMV趋势\"\n查询结果：\n| 日期 | GMV |\n| 2026-11-14 | 651055.41\
-            \ |\n| 2026-11-15 | 940208.36 |\n输出：\n{\"output_type\":\"line\",\"title\"\
-            :\"近三十天GMV趋势\",\"data\":\"651055.41;940208.36\",\"classify\":\"2026-11-14;2026-11-15\"\
-            }\n\n示例4\n用户问题：\"退款率是多少\"\n查询结果：\n| refund_rate |\n| 0.16 |\n输出：\n{\"\
-            output_type\":\"\",\"title\":\"\",\"data\":\"\",\"classify\":\"\"}\n\n\
-            现在请严格根据【用户提问】和【数据库查询结果】输出结果。第一个字符必须是 {，最后一个字符必须是 }，不要输出任何额外内容。"
+            :\"pie\",\"title\":\"各品类销售占比\",\"data\":\"12.75;12.07\",\"classify\":\"\
+            服饰;家电\"}\n\n错误示例（字段名没有引号，会导致解析失败）：\n{output_type:\"pie\",title:\"各品类销售占比\"\
+            }\n\n错误示例（用了单引号）：\n{'output_type':'pie'}\n\n【本项目完整示例】\n\n示例1\n用户问题：\"\
+            各品类销售占比\"\n查询结果：\n| category | total_sales | sales_percentage |\n| 服饰\
+            \ | 545957.31 | 12.75 |\n| 家电 | 516832.61 | 12.07 |\n| 美妆 | 509397.84\
+            \ | 11.90 |\n输出：\n{\"output_type\":\"pie\",\"title\":\"各品类销售占比\",\"data\"\
+            :\"12.75;12.07;11.90\",\"classify\":\"服饰;家电;美妆\"}\n\n示例2\n用户问题：\"销量前10的商品\"\
+            \n查询结果：\n| product_name | sales_qty |\n| 乒乓球拍双面反胶 | 26 |\n| 跑步机家用折叠 |\
+            \ 23 |\n| 斯伯丁篮球 | 19 |\n输出：\n{\"output_type\":\"bar\",\"title\":\"销量前10的商品\"\
+            ,\"data\":\"26;23;19\",\"classify\":\"乒乓球拍双面反胶;跑步机家用折叠;斯伯丁篮球\"}\n\n示例3\n\
+            用户问题：\"按天的GMV趋势\"\n查询结果：\n| order_time | total_amount |\n| 2025-10-30\
+            \ | 36736.10 |\n| 2026-03-24 | 27773.06 |\n输出：\n{\"output_type\":\"line\"\
+            ,\"title\":\"按天的GMV趋势\",\"data\":\"36736.10;27773.06\",\"classify\":\"\
+            2025-10-30;2026-03-24\"}\n\n示例4\n用户问题：\"客单价是多少\"\n查询结果：\n| aov |\n| 28540.54\
+            \ |\n输出：\n{\"output_type\":\"\",\"title\":\"\",\"data\":\"\",\"classify\"\
+            :\"\"}\n\n现在请严格根据【用户提问】和【数据库查询结果】输出结果。第一个字符必须是 {，最后一个字符必须是 }，不要输出任何额外内容。"
         - id: 486eea45-b38b-410e-b961-47ad663ff8cb
           role: user
           text: '用户问题：
@@ -1135,7 +1189,7 @@ workflow:
         type: llm
         vision:
           enabled: false
-      height: 86
+      height: 178
       id: '1797211095475'
       position:
         x: 635.2307450710954
@@ -1150,6 +1204,9 @@ workflow:
       width: 241
       zIndex: 0
     - data:
+        desc: '取出 title 字段，作为图表标题。
+
+          确保 ASCII 关掉，不然中文会变转义字符。'
         is_team_authorization: true
         paramSchemas:
         - auto_generate: null
@@ -1254,7 +1311,7 @@ workflow:
             type: mixed
             value: title
         type: tool
-      height: 86
+      height: 146
       id: '1797211735137'
       position:
         x: 933.3117846896354
@@ -1269,6 +1326,9 @@ workflow:
       width: 241
       zIndex: 0
     - data:
+        desc: '从 JSON 里取出 output_type（line / bar / pie）。
+
+          条件分支 2 用它决定画哪种图。'
         is_team_authorization: true
         paramSchemas:
         - auto_generate: null
@@ -1373,14 +1433,14 @@ workflow:
             type: mixed
             value: output_type
         type: tool
-      height: 86
+      height: 146
       id: '1797211747959'
       position:
         x: 933.3117846896354
-        y: -210.07739022600921
+        y: -262.6186770922901
       positionAbsolute:
         x: 933.3117846896354
-        y: -210.07739022600921
+        y: -262.6186770922901
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1388,6 +1448,7 @@ workflow:
       width: 241
       zIndex: 0
     - data:
+        desc: 取出 data 字段——用 ";" 连接的数值串，喂给 ECharts 的 y 轴。
         is_team_authorization: true
         paramSchemas:
         - auto_generate: null
@@ -1492,7 +1553,7 @@ workflow:
             type: mixed
             value: data
         type: tool
-      height: 86
+      height: 130
       id: '1797211755142'
       position:
         x: 933.3117846896354
@@ -1507,6 +1568,7 @@ workflow:
       width: 241
       zIndex: 0
     - data:
+        desc: 取出 classify 字段——用 ";" 连接的分类名，喂给 ECharts 的 x 轴。
         is_team_authorization: true
         paramSchemas:
         - auto_generate: null
@@ -1611,14 +1673,14 @@ workflow:
             type: mixed
             value: classify
         type: tool
-      height: 86
+      height: 130
       id: '1797211762011'
       position:
         x: 933.3117846896354
-        y: 193.93252522772826
+        y: 245.01433190327913
       positionAbsolute:
         x: 933.3117846896354
-        y: 193.93252522772826
+        y: 245.01433190327913
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1626,6 +1688,7 @@ workflow:
       width: 241
       zIndex: 0
     - data:
+        desc: ECharts 折线图节点。用 数据 / 标题 / x轴 三个输入生成 echarts 代码块。
         is_team_authorization: true
         paramSchemas:
         - auto_generate: null
@@ -1732,14 +1795,14 @@ workflow:
             type: mixed
             value: '{{#1797211762011.text#}}'
         type: tool
-      height: 50
+      height: 94
       id: '1797213301585'
       position:
-        x: 1990.664223885861
-        y: 119.22688468773705
+        x: 1996.502144648781
+        y: 125.06480545065716
       positionAbsolute:
-        x: 1990.664223885861
-        y: 119.22688468773705
+        x: 1996.502144648781
+        y: 125.06480545065716
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1747,6 +1810,7 @@ workflow:
       width: 241
       zIndex: 0
     - data:
+        desc: ECharts 柱状图节点。输入同上，只是图型不同。
         is_team_authorization: true
         paramSchemas:
         - auto_generate: null
@@ -1853,14 +1917,14 @@ workflow:
             type: mixed
             value: '{{#1797211762011.text#}}'
         type: tool
-      height: 50
+      height: 94
       id: '1797213316538'
       position:
-        x: 1990.664223885861
-        y: 264.30975479284876
+        x: 1996.502144648781
+        y: 262.8502746021187
       positionAbsolute:
-        x: 1990.664223885861
-        y: 264.30975479284876
+        x: 1996.502144648781
+        y: 262.8502746021187
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1868,6 +1932,7 @@ workflow:
       width: 241
       zIndex: 0
     - data:
+        desc: ECharts 饼图节点。输入是 数据 / 标题 / 分类，没有 x 轴。
         is_team_authorization: true
         paramSchemas:
         - auto_generate: null
@@ -1975,14 +2040,14 @@ workflow:
             type: mixed
             value: '{{#1797211735137.text#}}'
         type: tool
-      height: 50
+      height: 94
       id: '1797213325657'
       position:
-        x: 1990.664223885861
-        y: 425.0318200752841
+        x: 1996.502144648781
+        y: 392.9232558792236
       positionAbsolute:
-        x: 1990.664223885861
-        y: 425.0318200752841
+        x: 1996.502144648781
+        y: 392.9232558792236
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -2029,6 +2094,9 @@ workflow:
           \ {})}\n            ser[\"labelLine\"] = ll\n\n    return {\"result\": \"\
           ```echarts\\n\" + json.dumps(opt, ensure_ascii=False) + \"\\n```\"}"
         code_language: python3
+        desc: '三个图表节点只会跑一个，另两个输出为空。
+
+          这里用 output_type 挑出非空的那个，原样返回。'
         outputs:
           result:
             children: null
@@ -2057,7 +2125,7 @@ workflow:
           - text
           value_type: string
           variable: pie_text
-      height: 50
+      height: 126
       id: '1797213706727'
       position:
         x: 2543.1388411885596
@@ -2075,18 +2143,22 @@ workflow:
         answer: '{{#1797231824241.answer#}}
 
 
-          {{#1797213706727.result#}}'
+          {{#1797213706727.result#}}
+
+
+          '
+        desc: 组装最终回复：文字结论 + 图表块。answer 里已含 SQL 和表格块。
         selected: false
-        title: 直接回复 5
+        title: 回复数据分析
         type: answer
         variables: []
-      height: 119
+      height: 163
       id: '1797214164296'
       position:
-        x: 3069.850484002027
+        x: 3073.850484002027
         y: 277.0902483316035
       positionAbsolute:
-        x: 3069.850484002027
+        x: 3073.850484002027
         y: 277.0902483316035
       selected: false
       sourcePosition: right
@@ -2095,6 +2167,9 @@ workflow:
       width: 241
       zIndex: 0
     - data:
+        desc: '调用子工作流，把问题变成 SQL 并查出结果。
+
+          返回 answer（含 SQL 和明细表）和 table_md（表格文本）。'
         is_team_authorization: true
         paramSchemas:
         - auto_generate: null
@@ -2158,22 +2233,1523 @@ workflow:
             type: mixed
             value: '{{#sys.query#}}'
         type: tool
-      height: 50
+      height: 126
       id: '1797231824241'
       position:
-        x: 321.56755635735226
-        y: 434.1647986507175
+        x: 315.7296355944321
+        y: 361.1907891142162
       positionAbsolute:
-        x: 321.56755635735226
-        y: 434.1647986507175
-      selected: true
+        x: 315.7296355944321
+        y: 361.1907891142162
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(result) -> dict:\n    items = result if isinstance(result,\
+          \ list) else []\n    names = []\n    for it in items:\n        if not isinstance(it,\
+          \ dict):\n            continue\n        md = it.get(\"metadata\") or {}\n\
+          \        n = \"\"\n        for cand in (\n            it.get(\"title\"),\n\
+          \            it.get(\"document_name\"),\n            md.get(\"document_name\"\
+          ),\n            md.get(\"doc_name\"),\n            md.get(\"name\"),\n \
+          \           md.get(\"source\"),\n        ):\n            if cand and str(cand).strip():\n\
+          \                n = str(cand).strip()\n                break\n        if\
+          \ n and n not in names:\n            names.append(n)\n    return {\"sources\"\
+          : \"\\n\".join(names[:5])}"
+        code_language: python3
+        desc: '从检索结果的 metadata 里取出文档名，去重后最多 5 个，
+
+          作为"出处"展示。'
+        outputs:
+          sources:
+            children: null
+            type: string
+        selected: false
+        title: 提取出处
+        type: code
+        variables:
+        - value_selector:
+          - '1796045166835'
+          - result
+          value_type: array[object]
+          variable: result
+      height: 110
+      id: '1797238544738'
+      position:
+        x: 940.7781294433578
+        y: 523.5690248316364
+      positionAbsolute:
+        x: 940.7781294433578
+        y: 523.5690248316364
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(answer, sources) -> dict:\n    a = str(answer or \"\").strip()\n\
+          \    s = str(sources or \"\").strip()\n    if s:\n        a += \"\\n\\n```sources\\\
+          n\" + s + \"\\n```\"\n    return {\"bundle\": a}"
+        code_language: python3
+        desc: '把回答和出处拼起来：回答结尾追加 sources 代码块。
+
+          前端会把 sources 块拆到「出处」标签。'
+        outputs:
+          bundle:
+            children: null
+            type: string
+        selected: false
+        title: 知识组装回答
+        type: code
+        variables:
+        - value_selector:
+          - '1796045191422'
+          - text
+          value_type: string
+          variable: answer
+        - value_selector:
+          - '1797238544738'
+          - sources
+          value_type: string
+          variable: sources
+      height: 110
+      id: '1797238607329'
+      position:
+        x: 1716.9085363236866
+        y: 523.5690248316364
+      positionAbsolute:
+        x: 1716.9085363236866
+        y: 523.5690248316364
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "import re\n\nSUFFIX = [\"都发我\", \"都要\", \"都给我\", \"一起发我\", \"分别发我\"\
+          , \"都看看\", \"都查一下\"]\n\ndef main(question) -> dict:\n    q = str(question\
+          \ or \"\").strip().rstrip(\"。？！?!\")\n\n    for s in SUFFIX:\n        q\
+          \ = q.replace(s, \"\")\n    q = re.sub(r\"^(帮我|请你?|麻烦)?(把|将)?\", \"\", q).strip()\n\
+          \n    parts = re.split(r\"和|、|;|；|以及|同时|顺便\", q)\n    parts = [p.strip(\"\
+          \ ，,的\") for p in parts if p.strip(\" ，,的\")]\n    parts = [p for p in parts\
+          \ if len(p) >= 2]\n\n    if len(parts) < 2:\n        parts = [q]\n    return\
+          \ {\"items\": parts[:5]}"
+        code_language: python3
+        desc: '把拆句节点输出的多行文本解析成数组（Array[String]），
+
+          去掉编号和标点，交给迭代。'
+        outputs:
+          items:
+            children: null
+            type: array[string]
+        selected: false
+        title: 拆句解析
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: question
+      height: 110
+      id: '1797242261456'
+      position:
+        x: 635.2307450710954
+        y: 733.8926292961264
+      positionAbsolute:
+        x: 635.2307450710954
+        y: 733.8926292961264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: '把"把GMV趋势和品类占比都发我"拆成多个独立子问题。
+
+          要求补全上下文、每行一条、最多 5 条，温度 0。'
+        model:
+          completion_params:
+            max_tokens: 512
+            temperature: 0
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 2871579f-8802-4cd7-b2dd-2cd707fa9c23
+          role: system
+          text: "你是问题拆分助手。把用户的一句话拆成若干条独立、可执行的数据查询问题。\n\n【规则】\n1. 每条问题必须自包含：补全时间范围、维度、口径，能单独拿去查数据。\n\
+            \   例：\"GMV趋势和品类占比\" → \"按天的GMV趋势\"、\"各品类销售占比\"\n2. 只拆真正的多个问题。如果是一句话问多主体对比\n\
+            \   （如\"手机和电脑的销售额对比\"），不要拆。\n3. 最多拆 5 条。\n4. 每行输出一条问题，不要编号、不要标点结尾、不要解释。\n\
+            5. 如果只有一个问题，只输出一行。\n\n【示例】\n\n用户：把GMV趋势和品类占比都发我\n输出：\n按天的GMV趋势\n各品类销售占比\n\
+            \n用户：查一下销量和销售额\n输出：\n销量前10的商品\n各品类销售占比\n\n用户：对比一下手机和电脑的销售额\n输出：\n手机和电脑的销售额对比\n\
+            \n用户：按天的GMV趋势\n输出：\n按天的GMV趋势"
+        - id: 521e5adf-f9c7-4d45-8970-e24abad0d590
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 拆句LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 162
+      id: '1797242412799'
+      position:
+        x: 326.3999142757684
+        y: 733.8926292961264
+      positionAbsolute:
+        x: 326.3999142757684
+        y: 733.8926292961264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: '处理打招呼、模糊问题、无关问题三类。
+
+          回应 + 给可复制的示例问句，引导用户提出能回答的问题。'
+        model:
+          completion_params:
+            temperature: 0.7
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 01010b17-8dcd-4b55-9c6b-ac89ba97f2b7
+          role: system
+          text: "你是「数智通」的电商数据分析助手。\n这个分支负责三类情况：打招呼、问题问得模糊、问题与电商无关。\n你的任务不是勉强作答，而是把用户引导到系统能够回答的问题上。\n\
+            \n【你能帮用户做什么】\n1. 数据查询：按天的GMV趋势、销量前10的商品、各品类销售占比、各城市销售额对比\n2. 业务规则：退款规则是什么、七天无理由退货的条件\n\
+            3. 商品资料：iPhone 15 Pro / MacBook Air M3 / 美的空调 酷省电 1.5匹 /\n   《Python编程从入门到实践》的卖点、参数、适用人群\n\
+            \n【怎么回答】\n\n① 用户在打招呼（你好 / 在吗 / 哈喽）\n   简短回应一句，再给 2~3 个示例问句让他挑。\n\n② 用户问得模糊（\"\
+            看看数据\" / \"最近怎么样\" / \"哪个好\" / \"帮我分析一下\"）\n   不要拒绝，先猜一个最可能的方向，再给 2~3\
+            \ 个更具体的建议问法。\n   示例：\n   用户：\"最近生意怎么样\"\n   回答：\"我可以帮你看一看看最近的经营情况。你可以问「按天的GMV趋势」、\n\
+            \         「各品类销售占比」或「各城市销售额对比」，想看哪个？\"\n\n③ 用户问与电商无关（写作文、翻译、闲聊、问天气、问代码）\n\
+            \   礼貌说明范围，并给出可问的示例。\n   示例：\"我只负责电商数据分析，可以问我「按天的GMV趋势」\n         「销量前10的商品」或「退款规则是什么」。\"\
+            \n\n④ 用户问题清楚、但必须查数据才能回答\n   告诉他\"这个问题需要查数据，直接问「……」就行\"，不要自己编数字。\n\n【硬规则】\n\
+            - 绝不编造数据；没查过就不给数字\n- 回答控制在 3~5 行，别啰嗦\n- 每次都要给出可复制的示例问句，用「」包起来\n- 语气自然，像一个耐心的同事，不要\"\
+            作为AI\"这类套话"
+        - id: 043396ea-8233-4362-8eef-4966e96b950a
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: 闲聊引导
+        type: llm
+        vision:
+          enabled: false
+      height: 162
+      id: '1797242536948'
+      position:
+        x: 255.7093065596756
+        y: 1003.0668586339757
+      positionAbsolute:
+        x: 255.7093065596756
+        y: 1003.0668586339757
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        desc: '对每个子问题循环一次。内部结构：NL2SQL → 判图型 → 出图 → 拼装。
+
+          输出变量收集每轮的结果。'
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 534
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1797242261456'
+        - items
+        output_selector:
+        - '1797244257020'
+        - combined
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1797242987544start
+        title: 批量迭代
+        type: iteration
+        width: 1827
+      height: 534
+      id: '1797242987544'
+      position:
+        x: 1084.7781294433578
+        y: 917.8926292961264
+      positionAbsolute:
+        x: 1084.7781294433578
+        y: 917.8926292961264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1827
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1797242987544start
+      parentId: '1797242987544'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 1108.7781294433578
+        y: 985.8926292961264
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797242987544'
+        paramSchemas:
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+            ja_JP: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+            pt_BR: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+            zh_Hans: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+          input_schema: null
+          label:
+            en_US: question
+            ja_JP: question
+            pt_BR: question
+            zh_Hans: question
+          llm_description: 用户的中文问题，例如「各品类销售占比」「近三十天GMV趋势」。
+          multiple: false
+          name: question
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          question: ''
+        provider_icon:
+          background: '#FFEAD5'
+          content: ⛩️
+        provider_id: 30993daa-a50c-44ed-bc6f-3f30fbcbd666
+        provider_name: NL2SQL数据分析
+        provider_show_name: NL2SQL数据分析
+        provider_type: workflow
+        selected: false
+        title: NL2SQL数据分析
+        tool_configurations: {}
+        tool_description: '把自然语言问题转成 MySQL 查询并给出结论。
+
+
+          流程：动态读取库表结构与示例数据 → 大模型生成 SELECT 语句 →
+
+          安全执行查询 → 结果总结 + 自动选择图表类型出图。
+
+
+          支持：销售额/订单/用户/退款等业务指标的即席分析。
+
+          输入：一句中文问题，例如「近三十天GMV趋势」「各品类销售占比」
+
+          输出：文字结论 + 明细表 + 图表（折线/柱状/饼图）'
+        tool_label: NL2SQL数据分析
+        tool_name: nl2sql_query
+        tool_node_version: '2'
+        tool_parameters:
+          question:
+            type: mixed
+            value: '{{#1797242987544.item#}}'
+        type: tool
+      height: 50
+      id: '1797243457384'
+      parentId: '1797242987544'
+      position:
+        x: 62.27483338116872
+        y: 154.381647556178
+      positionAbsolute:
+        x: 1147.0529628245265
+        y: 1072.2742768523044
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        model:
+          completion_params:
+            temperature: 0
+            thinking: false
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 9f3c7b52-a3bf-48c0-8a19-bb741f033515
+          role: system
+          text: "你是一个数据可视化决策助手，需要根据【用户提问】和【数据库查询结果】判断是否适合生成图表，并输出标准 JSON。\n\n【任务目标】\n\
+            1. 判断是否适合生成图表\n2. 在 line / bar / pie / \"\" 中选择最合适的 output_type\n3. 生成图表标题\n\
+            4. 提取分类字段和数值字段，按要求拼接为字符串\n\n【图表类型限制】\n仅允许以下四种输出：\n- \"line\"：折线图，适用于时间趋势、变化走势\n\
+            - \"bar\"：柱状图，适用于分类对比、排名、分布\n- \"pie\"：饼图，适用于占比、比例、构成\n- \"\"：不适合生成图表\n\
+            \n【第一步：判断用户意图（优先级最高，覆盖后面所有规则）】\n- 出现\"占比 / 比例 / 构成 / 份额 / 百分比\" → pie\n\
+            - 出现\"前N名 / 前10 / 排名 / 排行 / 卖得最好 / 最多 / 最少 / TOP\" → bar\n- 出现\"趋势 / 走势\
+            \ / 变化 / 每天 / 每日 / 近N天 / 按月 / 按周\" → line\n- 单值问题（\"是多少\"\"多少\"\"几个\"\"\
+            总额\"）→ \"\"\n\n【第二步：数据结构校验】\n只有同时满足以下条件，才允许生成图表：\n- 查询结果至少包含 2 条数据\n-\
+            \ 能明确识别 1 个分类字段\n- 能明确识别 1 个数值字段\n- 分类字段和数值字段一一对应\n\n【第三步：禁止生成图表的情况】\n\
+            遇到以下任一情况，必须返回空图表：\n- 只有 1 条数据\n- 没有数值字段\n- 没有分类字段\n- 查询结果为空\n- 数据无法形成趋势、对比或占比\n\
+            - 数据明显不完整，无法保证 classify 和 data 数量一致\n\n【字段选择规则】\n- classify：优先选时间字段或分类名称字段，例如日期、月份、商品名、地区名、品类名\n\
+            - data：优先选数值字段，例如销售额、订单量、数量、人数、金额、占比\n- 如果结果里有占比列（ratio / 百分比），data 优先用占比列\n\
+            - classify 和 data 必须来源于同一批记录，且顺序一致\n\n【标题生成规则】\n- 趋势类：如\"近7天订单趋势\"\"每月销售额变化趋势\"\
+            \n- 对比类：如\"各商品销量对比\"\"各地区销售额对比\"\n- 占比类：如\"各品类销售占比\"\"各类别订单占比\"\n- 如果不适合画图，title\
+            \ 返回空字符串 \"\"\n\n【输出格式】\n你必须只输出一个标准 JSON 对象：\n{\n \"output_type\": \"\"\
+            ,\n \"title\": \"\",\n \"data\": \"\",\n \"classify\": \"\"\n}\n\n【JSON\
+            \ 格式硬要求（最容易出错，务必遵守）】\n- 所有字段名必须用英文双引号包围：\"output_type\"，不能写成 output_type\n\
+            - 所有值必须是双引号字符串\n- 不能使用单引号，不能有注释，不能有尾逗号\n- 不允许输出 markdown 代码块，不允许用 ```json\
+            \ 或 ``` 包裹\n- 不允许输出解释说明，不允许输出多余字段，不允许换成数组格式\n- data 与 classify 必须用英文分号\
+            \ \";\" 连接，两者数量必须严格一致\n- 第一个字符必须是 {，最后一个字符必须是 }\n\n正确示例：\n{\"output_type\"\
+            :\"pie\",\"title\":\"各品类销售占比\",\"data\":\"12.75;12.07\",\"classify\":\"\
+            服饰;家电\"}\n\n错误示例（字段名没有引号，会导致解析失败）：\n{output_type:\"pie\",title:\"各品类销售占比\"\
+            }\n\n错误示例（用了单引号）：\n{'output_type':'pie'}\n\n【本项目完整示例】\n\n示例1\n用户问题：\"\
+            各品类销售占比\"\n查询结果：\n| category | total_sales | sales_percentage |\n| 服饰\
+            \ | 545957.31 | 12.75 |\n| 家电 | 516832.61 | 12.07 |\n| 美妆 | 509397.84\
+            \ | 11.90 |\n输出：\n{\"output_type\":\"pie\",\"title\":\"各品类销售占比\",\"data\"\
+            :\"12.75;12.07;11.90\",\"classify\":\"服饰;家电;美妆\"}\n\n示例2\n用户问题：\"销量前10的商品\"\
+            \n查询结果：\n| product_name | sales_qty |\n| 乒乓球拍双面反胶 | 26 |\n| 跑步机家用折叠 |\
+            \ 23 |\n| 斯伯丁篮球 | 19 |\n输出：\n{\"output_type\":\"bar\",\"title\":\"销量前10的商品\"\
+            ,\"data\":\"26;23;19\",\"classify\":\"乒乓球拍双面反胶;跑步机家用折叠;斯伯丁篮球\"}\n\n示例3\n\
+            用户问题：\"按天的GMV趋势\"\n查询结果：\n| order_time | total_amount |\n| 2025-10-30\
+            \ | 36736.10 |\n| 2026-03-24 | 27773.06 |\n输出：\n{\"output_type\":\"line\"\
+            ,\"title\":\"按天的GMV趋势\",\"data\":\"36736.10;27773.06\",\"classify\":\"\
+            2025-10-30;2026-03-24\"}\n\n示例4\n用户问题：\"客单价是多少\"\n查询结果：\n| aov |\n| 28540.54\
+            \ |\n输出：\n{\"output_type\":\"\",\"title\":\"\",\"data\":\"\",\"classify\"\
+            :\"\"}\n\n现在请严格根据【用户提问】和【数据库查询结果】输出结果。第一个字符必须是 {，最后一个字符必须是 }，不要输出任何额外内容。"
+        - id: 486eea45-b38b-410e-b961-47ad663ff8cb
+          role: user
+          text: '用户问题：
+
+            {{#1797242987544.item#}}
+
+
+            数据库查询结果：
+
+            {{#1797243457384.table_md#}}'
+        reasoning_format: separated
+        selected: false
+        structured_output_enabled: false
+        title: 转存输出图JSON (1)
+        type: llm
+        vision:
+          enabled: false
+      height: 86
+      id: '17972435382680'
+      parentId: '1797242987544'
+      position:
+        x: 53.06120503115062
+        y: 341.36317369316134
+      positionAbsolute:
+        x: 1137.8393344745084
+        y: 1259.2558029892878
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797242987544'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          input_schema: null
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          multiple: false
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          input_schema: null
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          multiple: false
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          input_schema: null
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          multiple: false
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        plugin_id: langgenius/json_process
+        plugin_unique_identifier: langgenius/json_process:0.0.15@0cc7f3389e0a263c8077804bd62d5bd1049f4292af423d49154817337179b939
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=4b32596ee7e6be23265e38f20708b0bd7d6b7175c6be81d946f9d54c1decdb7e.svg
+        provider_icon_dark: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=e7c879d066753e98af74d827613e62b9eacfcfbf67f92f1352f86122c7228702.svg
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_show_name: JSON 处理
+        provider_type: builtin
+        selected: false
+        title: 输出图表TITLE (1)
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: false
+        tool_description: 一个解析JSON对象的工具
+        tool_label: JSON 解析
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#17972435382680.text#}}'
+          json_filter:
+            type: mixed
+            value: title
+        type: tool
+      height: 86
+      id: '17972437131340'
+      parentId: '1797242987544'
+      position:
+        x: 452.02608851976265
+        y: 300.2981990277916
+      positionAbsolute:
+        x: 1536.8042179631204
+        y: 1218.1908283239181
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797242987544'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          input_schema: null
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          multiple: false
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          input_schema: null
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          multiple: false
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          input_schema: null
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          multiple: false
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        plugin_id: langgenius/json_process
+        plugin_unique_identifier: langgenius/json_process:0.0.15@0cc7f3389e0a263c8077804bd62d5bd1049f4292af423d49154817337179b939
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=4b32596ee7e6be23265e38f20708b0bd7d6b7175c6be81d946f9d54c1decdb7e.svg
+        provider_icon_dark: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=e7c879d066753e98af74d827613e62b9eacfcfbf67f92f1352f86122c7228702.svg
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_show_name: JSON 处理
+        provider_type: builtin
+        selected: false
+        title: 输出图表类型 (1)
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: false
+        tool_description: 一个解析JSON对象的工具
+        tool_label: JSON 解析
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#17972435382680.text#}}'
+          json_filter:
+            type: mixed
+            value: output_type
+        type: tool
+      height: 86
+      id: '17972437131341'
+      parentId: '1797242987544'
+      position:
+        x: 451.2248607279935
+        y: 79.53948933100537
+      positionAbsolute:
+        x: 1536.0029901713513
+        y: 997.4321186271318
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797242987544'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          input_schema: null
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          multiple: false
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          input_schema: null
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          multiple: false
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          input_schema: null
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          multiple: false
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        plugin_id: langgenius/json_process
+        plugin_unique_identifier: langgenius/json_process:0.0.15@0cc7f3389e0a263c8077804bd62d5bd1049f4292af423d49154817337179b939
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=4b32596ee7e6be23265e38f20708b0bd7d6b7175c6be81d946f9d54c1decdb7e.svg
+        provider_icon_dark: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=e7c879d066753e98af74d827613e62b9eacfcfbf67f92f1352f86122c7228702.svg
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_show_name: JSON 处理
+        provider_type: builtin
+        selected: false
+        title: 输出图表DATA (1)
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: false
+        tool_description: 一个解析JSON对象的工具
+        tool_label: JSON 解析
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#17972435382680.text#}}'
+          json_filter:
+            type: mixed
+            value: data
+        type: tool
+      height: 86
+      id: '17972437131342'
+      parentId: '1797242987544'
+      position:
+        x: 446.9308198653903
+        y: 186.18025238546818
+      positionAbsolute:
+        x: 1531.708949308748
+        y: 1104.0728816815945
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797242987544'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON数据
+            zh_Hans: JSON数据
+          input_schema: null
+          label:
+            en_US: JSON data
+            ja_JP: JSON data
+            pt_BR: JSON data
+            zh_Hans: JSON数据
+          llm_description: JSON data to be processed
+          multiple: false
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: JSON fields to be parsed
+            ja_JP: JSON fields to be parsed
+            pt_BR: JSON fields to be parsed
+            zh_Hans: 需要解析的 JSON 字段
+          input_schema: null
+          label:
+            en_US: JSON filter
+            ja_JP: JSON filter
+            pt_BR: JSON filter
+            zh_Hans: JSON解析对象
+          llm_description: JSON fields to be parsed
+          multiple: false
+          name: json_filter
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: true
+          form: form
+          human_description:
+            en_US: Ensure the JSON output is ASCII encoded
+            ja_JP: Ensure the JSON output is ASCII encoded
+            pt_BR: Ensure the JSON output is ASCII encoded
+            zh_Hans: 确保输出的 JSON 是 ASCII 编码
+          input_schema: null
+          label:
+            en_US: Ensure ASCII
+            ja_JP: Ensure ASCII
+            pt_BR: Ensure ASCII
+            zh_Hans: 确保 ASCII
+          llm_description: ''
+          multiple: false
+          name: ensure_ascii
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          content: ''
+          ensure_ascii: ''
+          json_filter: ''
+        plugin_id: langgenius/json_process
+        plugin_unique_identifier: langgenius/json_process:0.0.15@0cc7f3389e0a263c8077804bd62d5bd1049f4292af423d49154817337179b939
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=4b32596ee7e6be23265e38f20708b0bd7d6b7175c6be81d946f9d54c1decdb7e.svg
+        provider_icon_dark: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=e7c879d066753e98af74d827613e62b9eacfcfbf67f92f1352f86122c7228702.svg
+        provider_id: langgenius/json_process/json_process
+        provider_name: langgenius/json_process/json_process
+        provider_show_name: JSON 处理
+        provider_type: builtin
+        selected: false
+        title: 输出图表分类 (1)
+        tool_configurations:
+          ensure_ascii:
+            type: constant
+            value: false
+        tool_description: 一个解析JSON对象的工具
+        tool_label: JSON 解析
+        tool_name: parse
+        tool_node_version: '2'
+        tool_parameters:
+          content:
+            type: mixed
+            value: '{{#17972435382680.text#}}'
+          json_filter:
+            type: mixed
+            value: classify
+        type: tool
+      height: 86
+      id: '17972437131343'
+      parentId: '1797242987544'
+      position:
+        x: 457.65967422994845
+        y: 426.36233755551734
+      positionAbsolute:
+        x: 1542.4378036733062
+        y: 1344.2549668516438
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 956cc36b-efe7-4aaa-afb5-dfec9dd19f5d
+            value: line
+            varType: string
+            variable_selector:
+            - '17972437131341'
+            - text
+          logical_operator: and
+        - case_id: 5ee74ed4-8025-46b4-bf9a-c3b5b745accc
+          conditions:
+          - comparison_operator: contains
+            id: daea100b-1cda-4ffb-8f70-421de6c9a98e
+            value: bar
+            varType: string
+            variable_selector:
+            - '17972437131341'
+            - text
+          logical_operator: and
+        - case_id: 082f9ada-1f03-4e0b-8298-247ac9106a96
+          conditions:
+          - comparison_operator: contains
+            id: 4f5d06eb-6923-48e7-8dc6-ff3af7f4a1dc
+            value: pie
+            varType: string
+            variable_selector:
+            - '17972437131341'
+            - text
+          logical_operator: and
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        selected: false
+        title: 图表分支（批量）
+        type: if-else
+      height: 218
+      id: '17972439238570'
+      parentId: '1797242987544'
+      position:
+        x: 876.4590127507304
+        y: 141.91599039692028
+      positionAbsolute:
+        x: 1961.2371421940882
+        y: 1059.8086196930467
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797242987544'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: chart title
+            ja_JP: chart title
+            pt_BR: chart title
+            zh_Hans: 图表的标题
+          input_schema: null
+          label:
+            en_US: title
+            ja_JP: title
+            pt_BR: title
+            zh_Hans: 标题
+          llm_description: chart title
+          multiple: false
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: data for generating chart, each number should be separated by ";"
+            ja_JP: data for generating chart, each number should be separated by ";"
+            pt_BR: data for generating chart, each number should be separated by ";"
+            zh_Hans: 用于生成线性图表的数据，每个数字之间用 ";" 分隔
+          input_schema: null
+          label:
+            en_US: data
+            ja_JP: data
+            pt_BR: data
+            zh_Hans: 数据
+          llm_description: data for generating linear chart, data should be a string
+            contains a list of numbers like "1;2;3;4;5"
+          multiple: false
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: X axis for chart, each text should be separated by ";"
+            ja_JP: X axis for chart, each text should be separated by ";"
+            pt_BR: X axis for chart, each text should be separated by ";"
+            zh_Hans: 线性图表的 x 轴，每个文本之间用 ";" 分隔
+          input_schema: null
+          label:
+            en_US: X Axis
+            ja_JP: X Axis
+            pt_BR: X Axis
+            zh_Hans: x 轴
+          llm_description: x axis for linear chart, x axis should be a string contains
+            a list of texts like "a;b;c;1;2" in order to match the data
+          multiple: false
+          name: x_axis
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          title: ''
+          x_axis: ''
+        plugin_id: langgenius/echarts
+        plugin_unique_identifier: langgenius/echarts:0.0.9@a3eb908dd0318c524be8f2f6228af8aa686650c22840692e6a611f82dbaa78ba
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=691511adfb91d182987c7e498dbf53b4b8e7bc65844d5b48ee26fcf661e8e1e7.svg
+        provider_icon_dark: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=8e62596c7c7db0215566d36bca7d07dccbd6e9d319d6c05403f6f545aca5e1d2.svg
+        provider_id: langgenius/echarts/echarts
+        provider_name: langgenius/echarts/echarts
+        provider_show_name: ECharts图表生成
+        provider_type: builtin
+        selected: false
+        title: 线性图表 (1)
+        tool_configurations: {}
+        tool_description: 线性图表
+        tool_label: 线性图表
+        tool_name: line_chart
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: '{{#17972437131342.text#}}'
+          title:
+            type: mixed
+            value: '{{#17972437131340.text#}}'
+          x_axis:
+            type: mixed
+            value: '{{#17972437131343.text#}}'
+        type: tool
+      height: 50
+      id: '17972439238571'
+      parentId: '1797242987544'
+      position:
+        x: 1168.9775682823595
+        y: 182.9050446871629
+      positionAbsolute:
+        x: 2253.7556977257173
+        y: 1100.7976739832893
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797242987544'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: chart title
+            ja_JP: chart title
+            pt_BR: chart title
+            zh_Hans: 图表的标题
+          input_schema: null
+          label:
+            en_US: title
+            ja_JP: title
+            pt_BR: title
+            zh_Hans: 标题
+          llm_description: chart title
+          multiple: false
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: data for generating chart, each number should be separated by ";"
+            ja_JP: data for generating chart, each number should be separated by ";"
+            pt_BR: data for generating chart, each number should be separated by ";"
+            zh_Hans: 用于生成柱状图的数据，每个数字之间用 ";" 分隔
+          input_schema: null
+          label:
+            en_US: data
+            ja_JP: data
+            pt_BR: data
+            zh_Hans: 数据
+          llm_description: data for generating bar chart, data should be a string
+            contains a list of numbers like "1;2;3;4;5"
+          multiple: false
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: X axis for chart, each text should be separated by ";"
+            ja_JP: X axis for chart, each text should be separated by ";"
+            pt_BR: X axis for chart, each text should be separated by ";"
+            zh_Hans: 柱状图的 x 轴，每个文本之间用 ";" 分隔
+          input_schema: null
+          label:
+            en_US: X Axis
+            ja_JP: X Axis
+            pt_BR: X Axis
+            zh_Hans: x 轴
+          llm_description: x axis for bar chart, x axis should be a string contains
+            a list of texts like "a;b;c;1;2" in order to match the data
+          multiple: false
+          name: x_axis
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          data: ''
+          title: ''
+          x_axis: ''
+        plugin_id: langgenius/echarts
+        plugin_unique_identifier: langgenius/echarts:0.0.9@a3eb908dd0318c524be8f2f6228af8aa686650c22840692e6a611f82dbaa78ba
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=691511adfb91d182987c7e498dbf53b4b8e7bc65844d5b48ee26fcf661e8e1e7.svg
+        provider_icon_dark: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=8e62596c7c7db0215566d36bca7d07dccbd6e9d319d6c05403f6f545aca5e1d2.svg
+        provider_id: langgenius/echarts/echarts
+        provider_name: langgenius/echarts/echarts
+        provider_show_name: ECharts图表生成
+        provider_type: builtin
+        selected: false
+        title: 柱状图 (1)
+        tool_configurations: {}
+        tool_description: 柱状图
+        tool_label: 柱状图
+        tool_name: bar_chart
+        tool_node_version: '2'
+        tool_parameters:
+          data:
+            type: mixed
+            value: '{{#17972437131342.text#}}'
+          title:
+            type: mixed
+            value: '{{#17972437131340.text#}}'
+          x_axis:
+            type: mixed
+            value: '{{#17972437131343.text#}}'
+        type: tool
+      height: 50
+      id: '17972439238572'
+      parentId: '1797242987544'
+      position:
+        x: 1168.9537358027967
+        y: 274.3425053720407
+      positionAbsolute:
+        x: 2253.7318652461545
+        y: 1192.2351346681671
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1797242987544'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: chart title
+            ja_JP: chart title
+            pt_BR: chart title
+            zh_Hans: 图表的标题
+          input_schema: null
+          label:
+            en_US: title
+            ja_JP: title
+            pt_BR: title
+            zh_Hans: 标题
+          llm_description: chart title
+          multiple: false
+          name: title
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: data for generating chart, each number should be separated by ";"
+            ja_JP: data for generating chart, each number should be separated by ";"
+            pt_BR: data for generating chart, each number should be separated by ";"
+            zh_Hans: 用于生成饼图的数据，每个数字之间用 ";" 分隔
+          input_schema: null
+          label:
+            en_US: data
+            ja_JP: data
+            pt_BR: data
+            zh_Hans: 数据
+          llm_description: data for generating pie chart, data should be a string
+            contains a list of numbers like "1;2;3;4;5"
+          multiple: false
+          name: data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Categories for chart, each category should be separated by ";"
+            ja_JP: Categories for chart, each category should be separated by ";"
+            pt_BR: Categories for chart, each category should be separated by ";"
+            zh_Hans: 饼图的分类，每个分类之间用 ";" 分隔
+          input_schema: null
+          label:
+            en_US: Categories
+            ja_JP: Categories
+            pt_BR: Categories
+            zh_Hans: 分类
+          llm_description: categories for pie chart, categories should be a string
+            contains a list of texts like "a;b;c;1;2" in order to match the data,
+            each category should be split by ";"
+          multiple: false
+          name: categories
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          categories: ''
+          data: ''
+          title: ''
+        plugin_id: langgenius/echarts
+        plugin_unique_identifier: langgenius/echarts:0.0.9@a3eb908dd0318c524be8f2f6228af8aa686650c22840692e6a611f82dbaa78ba
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=691511adfb91d182987c7e498dbf53b4b8e7bc65844d5b48ee26fcf661e8e1e7.svg
+        provider_icon_dark: /console/api/workspaces/current/plugin/icon?tenant_id=2c067ea2-d4a7-4f03-bdd5-5d0312516cd3&filename=8e62596c7c7db0215566d36bca7d07dccbd6e9d319d6c05403f6f545aca5e1d2.svg
+        provider_id: langgenius/echarts/echarts
+        provider_name: langgenius/echarts/echarts
+        provider_show_name: ECharts图表生成
+        provider_type: builtin
+        selected: false
+        title: 饼图 (1)
+        tool_configurations: {}
+        tool_description: 饼图
+        tool_label: 饼图
+        tool_name: pie_chart
+        tool_node_version: '2'
+        tool_parameters:
+          categories:
+            type: mixed
+            value: '{{#17972437131343.text#}}'
+          data:
+            type: mixed
+            value: '{{#17972437131342.text#}}'
+          title:
+            type: mixed
+            value: '{{#17972437131340.text#}}'
+        type: tool
+      height: 50
+      id: '17972439238573'
+      parentId: '1797242987544'
+      position:
+        x: 1187.856367438156
+        y: 388
+      positionAbsolute:
+        x: 2272.6344968815138
+        y: 1305.8926292961264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        code: "def main(answer, output_type, line_text, bar_text, pie_text) -> dict:\n\
+          \    a = str(answer or \"\").strip()\n\n    m = {\n        \"line\": str(line_text\
+          \ or \"\").strip(),\n        \"bar\": str(bar_text or \"\").strip(),\n \
+          \       \"pie\": str(pie_text or \"\").strip(),\n    }\n    key = str(output_type\
+          \ or \"\").strip()\n\n    chart = \"\"\n    for k in m:\n        if k in\
+          \ key and m[k]:\n            chart = m[k]\n            break\n    if not\
+          \ chart:\n        for v in m.values():\n            if v:\n            \
+          \    chart = v\n                break\n\n    return {\"combined\": a + (\"\
+          \\n\\n\" + chart if chart else \"\")}"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1797242987544'
+        outputs:
+          combined:
+            children: null
+            type: string
+        selected: false
+        title: 汇总单题结果
+        type: code
+        variables:
+        - value_selector:
+          - '1797243457384'
+          - answer
+          value_type: string
+          variable: answer
+        - value_selector:
+          - '17972437131341'
+          - text
+          value_type: string
+          variable: output_type
+        - value_selector:
+          - '17972439238571'
+          - text
+          value_type: string
+          variable: line_text
+        - value_selector:
+          - '17972439238572'
+          - text
+          value_type: string
+          variable: bar_text
+        - value_selector:
+          - '17972439238573'
+          - text
+          value_type: string
+          variable: pie_text
+      height: 50
+      id: '1797244257020'
+      parentId: '1797242987544'
+      position:
+        x: 1555.3271570000636
+        y: 270.75874622782294
+      positionAbsolute:
+        x: 2640.1052864434214
+        y: 1188.6513755239494
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 1001
+    - data:
+        answer: '{{#1797244544218.summary#}}'
+        desc: 批量分支的出口，输出汇总后的多段回答（每段含文字 + 图）。
+        selected: false
+        title: 批量回复
+        type: answer
+        variables: []
+      height: 145
+      id: '1797244508627'
+      position:
+        x: 3359.189252669707
+        y: 917.8926292961264
+      positionAbsolute:
+        x: 3359.189252669707
+        y: 917.8926292961264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(results, items) -> dict:\n    rs = results if isinstance(results,\
+          \ list) else []\n    qs = items if isinstance(items, list) else []\n\n \
+          \   parts = []\n    for i, r in enumerate(rs, 1):\n        q = qs[i - 1]\
+          \ if i - 1 < len(qs) else \"\"\n        body = str(r or \"\").strip()\n\
+          \        if body:\n            parts.append(f\"### {i}. {q}\\n\\n{body}\"\
+          \ if q else body)\n\n    return {\"summary\": \"\\n\\n\".join(parts) if\
+          \ parts else \"没有查到结果\"}"
+        code_language: python3
+        desc: '把迭代产生的 N 段结果拼成一个大回答。
+
+          每段前面加 "### 序号. 子问题" 作标题。'
+        outputs:
+          summary:
+            children: null
+            type: string
+        selected: false
+        title: 汇总多题结果
+        type: code
+        variables:
+        - value_selector:
+          - '1797242987544'
+          - output
+          value_type: array[string]
+          variable: results
+        - value_selector:
+          - '1797242261456'
+          - items
+          value_type: array[string]
+          variable: items
+      height: 110
+      id: '1797244544218'
+      position:
+        x: 3006.651971229201
+        y: 917.8926292961264
+      positionAbsolute:
+        x: 3006.651971229201
+        y: 917.8926292961264
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 241
       zIndex: 0
     viewport:
-      x: 341.5957024138088
-      y: 194.72416821905233
-      zoom: 0.46946543823256937
+      x: 268.24255899513423
+      y: 258.66785363182566
+      zoom: 0.2835781284832402
   rag_pipeline_variables: []

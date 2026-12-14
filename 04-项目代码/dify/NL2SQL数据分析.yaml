@@ -215,13 +215,26 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: llm
+        sourceType: code
         targetType: end
-      id: 1797230520416-source-1797230607261-target
+      id: 1797237851440-source-1797230607261-target
+      selected: false
+      source: '1797237851440'
+      sourceHandle: source
+      target: '1797230607261'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1797230520416-source-1797237851440-target
       selected: false
       source: '1797230520416'
       sourceHandle: source
-      target: '1797230607261'
+      target: '1797237851440'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -574,7 +587,7 @@ workflow:
             value: 172.20.0.1
           db_name:
             type: mixed
-            value: mall
+            value: sales_analysis_db
           db_password:
             type: mixed
             value: mall_ro_2026
@@ -592,9 +605,13 @@ workflow:
             value: mall_ro
           query_sql:
             type: mixed
-            value: "SELECT TABLE_NAME, TABLE_COMMENT\nFROM information_schema.TABLES\n\
-              WHERE TABLE_SCHEMA = 'mall'\n  AND TABLE_NAME IN (\n    'orders','order_item','product','user','category','brand','refund','inventory'\n\
-              \  )\nORDER BY TABLE_NAME"
+            value: 'SELECT TABLE_NAME, TABLE_COMMENT
+
+              FROM information_schema.TABLES
+
+              WHERE TABLE_SCHEMA = ''sales_analysis_db''
+
+              ORDER BY TABLE_NAME'
         type: tool
       height: 210
       id: '1797220250402'
@@ -1036,7 +1053,7 @@ workflow:
             value: 172.20.0.1
           db_name:
             type: mixed
-            value: mall
+            value: sales_analysis_db
           db_password:
             type: mixed
             value: mall_ro_2026
@@ -1054,9 +1071,13 @@ workflow:
             value: mall_ro
           query_sql:
             type: mixed
-            value: "SELECT COLUMN_NAME, COLUMN_TYPE, COLUMN_COMMENT\nFROM information_schema.COLUMNS\n\
-              WHERE TABLE_SCHEMA = 'mall'\n  AND TABLE_NAME = '{{#1797220761108.item#}}'\n\
-              ORDER BY ORDINAL_POSITION"
+            value: 'SELECT TABLE_NAME, TABLE_COMMENT
+
+              FROM information_schema.TABLES
+
+              WHERE TABLE_SCHEMA = ''sales_analysis_db''
+
+              ORDER BY TABLE_NAME'
         type: tool
       height: 194
       id: '1797220862120'
@@ -1389,7 +1410,7 @@ workflow:
             value: 172.20.0.1
           db_name:
             type: mixed
-            value: mall
+            value: sales_analysis_db
           db_password:
             type: mixed
             value: mall_ro_2026
@@ -1407,7 +1428,8 @@ workflow:
             value: mall_ro
           query_sql:
             type: mixed
-            value: SELECT * FROM mall.`{{#1797220761108.item#}}` LIMIT 2
+            value: SELECT * FROM sales_analysis_db.`{{#1797220761108.item#}}` LIMIT
+              2
         type: tool
       height: 178
       id: '1797221040453'
@@ -1633,7 +1655,7 @@ workflow:
 
             - 涉及金额统计时，优先使用 SUM / AVG / MAX / MIN
 
-            - 涉及时间时，优先使用 orders.paid_at
+            - 涉及时间时，优先使用 orders.order_time
 
             - 排序默认优先使用 DESC
 
@@ -1713,8 +1735,9 @@ workflow:
 
             用户问题：
 
-            每个城市有多少用户？
 
+
+            每个城市有多少用户？
 
             输出：
 
@@ -1733,7 +1756,7 @@ workflow:
         - id: 9d2b7cdd-c02e-458c-8698-4beb4bd035b9
           role: user
           text: 用户问题：{{#1797220148360.question#}}
-        selected: false
+        selected: true
         title: 生成SQL
         type: llm
         vision:
@@ -1746,7 +1769,7 @@ workflow:
       positionAbsolute:
         x: 2346.8542356691505
         y: 287.37217592796475
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -2194,7 +2217,7 @@ workflow:
             value: 172.20.0.1
           db_name:
             type: mixed
-            value: mall
+            value: sales_analysis_db
           db_password:
             type: mixed
             value: mall_ro_2026
@@ -2217,10 +2240,10 @@ workflow:
       height: 226
       id: '1797230375914'
       position:
-        x: 2948.8542356691505
+        x: 2950.3137158598806
         y: 287.37217592796475
       positionAbsolute:
-        x: 2948.8542356691505
+        x: 2950.3137158598806
         y: 287.37217592796475
       selected: false
       sourcePosition: right
@@ -2300,8 +2323,8 @@ workflow:
         desc: 工作流出口。输出 answer（文字结论）和 table_md（查询结果表格），供 Web App 展示或后续接图表用。
         outputs:
         - value_selector:
-          - '1797230520416'
-          - text
+          - '1797237851440'
+          - bundle
           value_type: string
           variable: answer
         - value_selector:
@@ -2309,25 +2332,75 @@ workflow:
           - text
           value_type: string
           variable: table_md
-        selected: true
+        - value_selector:
+          - '1797230170006'
+          - text
+          value_type: string
+          variable: sql
+        selected: false
         title: Answer
         type: end
-      height: 173
+      height: 199
       id: '1797230607261'
       position:
-        x: 3550.8542356691505
+        x: 4026.644777847139
         y: 287.37217592796475
       positionAbsolute:
-        x: 3550.8542356691505
+        x: 4026.644777847139
         y: 287.37217592796475
-      selected: true
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+      zIndex: 0
+    - data:
+        code: "def main(answer, sql, table_md) -> dict:\n    a = str(answer or \"\"\
+          ).strip()\n    s = str(sql or \"\").strip()\n    t = str(table_md or \"\"\
+          ).strip()\n\n    parts = []\n    if a:\n        parts.append(a)\n    if\
+          \ s:\n        parts.append(\"```sql\\n\" + s + \"\\n```\")\n    if t:\n\
+          \        parts.append(\"```table\\n\" + t + \"\\n```\")\n    return {\"\
+          bundle\": \"\\n\\n\".join(parts)}"
+        code_language: python3
+        outputs:
+          bundle:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 4
+        type: code
+        variables:
+        - value_selector:
+          - '1797230520416'
+          - text
+          value_type: string
+          variable: answer
+        - value_selector:
+          - '1797230170006'
+          - text
+          value_type: string
+          variable: sql
+        - value_selector:
+          - '1797230375914'
+          - text
+          value_type: string
+          variable: table_md
+      height: 50
+      id: '1797237851440'
+      position:
+        x: 3603.0484418258166
+        y: 287.37217592796475
+      positionAbsolute:
+        x: 3603.0484418258166
+        y: 287.37217592796475
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 241
       zIndex: 0
     viewport:
-      x: -855.6156247367117
-      y: 84.85677295298592
-      zoom: 0.41387662788344737
+      x: -1308.0217994653026
+      y: 84.92468182493553
+      zoom: 0.6851754524326952
   rag_pipeline_variables: []
